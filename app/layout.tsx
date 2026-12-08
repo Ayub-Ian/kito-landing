@@ -1,49 +1,71 @@
-import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
-import './globals.css'
+import type { Metadata, Viewport } from 'next';
+import { Inter, Unbounded } from 'next/font/google';
+import type { ReactNode } from 'react';
+import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Header';
+import { siteConfig } from '@/lib/site';
+import './globals.css';
+
+const unbounded = Unbounded({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-unbounded',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const title = 'Kito — Pay-at-the-table for restaurants, bars & hotels in Kenya';
+const description = siteConfig.description;
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: title,
+    template: '%s · Kito',
   },
-}
+  description,
+  applicationName: siteConfig.name,
+  openGraph: {
+    type: 'website',
+    siteName: siteConfig.name,
+    locale: 'en_KE',
+    title,
+    description,
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+  },
+};
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
-}
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#F6F4EF',
+};
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="antialiased">
+    <html lang="en" className={`${unbounded.variable} ${inter.variable} scroll-smooth bg-paper`}>
+      <body className="flex min-h-screen flex-col bg-paper font-body text-on-paper antialiased selection:bg-primary-container selection:text-on-primary-container">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-gutter-md focus:top-gutter-md focus:z-50 focus:rounded-full focus:bg-ink focus:px-gutter-md focus:py-gutter-sm focus:text-on-ink"
+        >
+          Skip to content
+        </a>
+        <Header />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <Footer />
       </body>
     </html>
-  )
+  );
 }

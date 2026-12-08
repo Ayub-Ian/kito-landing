@@ -1,16 +1,21 @@
-export default function Home() {
+import { ClosingBand } from '@/components/sections/ClosingBand';
+import { FeatureCards } from '@/components/sections/FeatureCards';
+import { Hero } from '@/components/sections/Hero';
+import { HowItWorks } from '@/components/sections/HowItWorks';
+import { IntegrationBand } from '@/components/sections/IntegrationBand';
+import { VenueTypes } from '@/components/sections/VenueTypes';
+import { VenuesDashboard } from '@/components/sections/VenuesDashboard';
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center font-sans">
-      <main className="flex w-full max-w-3xl flex-col items-center gap-8 px-6 py-16 text-center sm:items-start sm:text-left">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-4xl font-bold tracking-tight">
-            kito
-          </h1>
-          <p className="max-w-md text-lg text-muted-foreground">
-            To get started, send a prompt or modify this page directly.
-          </p>
-        </div>
-      </main>
-    </div>
+    <main id="main" className="flex-1">
+      <Hero />
+      <IntegrationBand />
+      <FeatureCards />
+      <HowItWorks />
+      <VenuesDashboard />
+      <VenueTypes />
+      <ClosingBand />
+    </main>
   );
 }
