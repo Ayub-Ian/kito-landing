@@ -1,8 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { legalPages, siteConfig } from '@/lib/site';
+import { getLegalDocs } from '@/lib/legal';
+import { siteConfig } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['/', '/contact', '/legal/privacy', ...legalPages.map((page) => page.href)];
+  const publishedLegalRoutes = getLegalDocs()
+    .filter((doc) => !doc.draft)
+    .map((doc) => `/legal/${doc.slug}`);
+  const routes = ['/', '/contact', '/legal', ...publishedLegalRoutes];
 
   return routes.map((route) => ({
     url: new URL(route, siteConfig.url).toString(),

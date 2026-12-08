@@ -1,4 +1,11 @@
 const config = {
+  content: [
+    './app/**/*.{ts,tsx,mdx}',
+    './components/**/*.{ts,tsx}',
+    './lib/**/*.ts',
+    './mdx-components.tsx',
+    './content/**/*.mdx',
+  ],
   theme: {
     extend: {
       colors: {

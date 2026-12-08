@@ -24,11 +24,6 @@ export const primaryNav: readonly NavLink[] = [
   { href: '/#for-venues', label: 'For venues' },
 ];
 
-export type LegalPage = { label: string; href: string };
-
-// Policies shown in the footer beyond Privacy. Add an entry as each policy is published.
-export const legalPages: readonly LegalPage[] = [];
-
 export function getWhatsAppUrl(): string {
   const text = encodeURIComponent(siteConfig.whatsappMessage);
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`;

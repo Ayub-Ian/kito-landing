@@ -1,7 +1,8 @@
 import { MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { KitoLogo } from '@/components/KitoLogo';
-import { type LegalPage, getWhatsAppUrl, legalPages, siteConfig } from '@/lib/site';
+import { getLegalDocs } from '@/lib/legal';
+import { getWhatsAppUrl, siteConfig } from '@/lib/site';
 
 type FooterLink = { href: string; label: string };
 type FooterGroup = { label: string; links: readonly FooterLink[] };
@@ -31,10 +32,6 @@ function FooterLinkItem({ href, label }: FooterLink) {
   );
 }
 
-function buildLegalLinks(pages: readonly LegalPage[]): FooterLink[] {
-  return [{ href: '/legal/privacy', label: 'Privacy' }, ...pages];
-}
-
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -54,7 +51,10 @@ export function Footer() {
         { href: '/contact', label: 'Contact' },
       ],
     },
-    { label: 'Legal', links: buildLegalLinks(legalPages) },
+    {
+      label: 'Legal',
+      links: getLegalDocs().map((doc) => ({ href: `/legal/${doc.slug}`, label: doc.label })),
+    },
     {
       label: 'Talk to us',
       links: [
