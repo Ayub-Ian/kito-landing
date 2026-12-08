@@ -9,8 +9,8 @@ const snippetClasses = 'flex flex-col gap-gutter-sm rounded-lg border border-bor
 
 export function FeatureCards() {
   return (
-    <section className="py-section-lg md:py-section-xl">
-      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-lg md:px-gutter-xl">
+    <section className="py-16 md:py-20 lg:py-section-xl">
+      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-gutter-md md:flex-row md:items-end">
           <SectionHeading>Keep the floor flowing.</SectionHeading>
           <Button href="/contact" variant="text-link">
@@ -18,7 +18,7 @@ export function FeatureCards() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
           <Card>
             <div className={snippetClasses}>
               <div className="flex items-center justify-between">
@@ -67,7 +67,7 @@ export function FeatureCards() {
             />
           </Card>
 
-          <Card>
+          <Card className="md:col-span-2 lg:col-span-1">
             <div className="flex flex-col gap-gutter-md rounded-lg border border-border bg-paper p-gutter-md">
               <div className="flex items-center justify-between">
                 <span className="font-title text-title-md text-ink">Table 08</span>

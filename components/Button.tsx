@@ -16,7 +16,7 @@ type ButtonProps = {
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+  'inline-flex min-h-11 xl:min-h-0 items-center justify-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'rounded-full bg-primary text-on-primary hover:opacity-90 focus-visible:ring-primary',

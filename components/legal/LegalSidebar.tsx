@@ -65,7 +65,7 @@ export function LegalSidebar({ docs, current, toc }: Props) {
             id="legal-doc"
             value={current}
             onChange={(e) => router.push(`/legal/${e.target.value}`)}
-            className="w-full appearance-none rounded-full border border-border bg-surface py-gutter-sm pl-gutter-md pr-10 font-label text-label-lg text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-11 w-full appearance-none rounded-full border border-border bg-surface py-gutter-sm pl-gutter-md pr-10 font-label text-body-reading text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {docs.map((d) => (
               <option key={d.slug} value={d.slug}>
@@ -77,14 +77,14 @@ export function LegalSidebar({ docs, current, toc }: Props) {
         </div>
         {toc.length > 0 && (
           <details className="group rounded-xl border border-border bg-surface">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-gutter-md py-gutter-sm font-label text-label-md text-ink">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-gutter-md py-gutter-sm font-label text-body-md text-ink">
               On this page
               <ChevronDown className="h-4 w-4 text-ink-secondary transition-transform group-open:rotate-180" strokeWidth={1.75} aria-hidden />
             </summary>
             <ol className="border-t border-border px-gutter-md py-gutter-sm">
               {toc.map((t) => (
                 <li key={t.id}>
-                  <a href={`#${t.id}`} className="block py-gutter-xs font-label text-label-md text-ink-secondary hover:text-ink">
+                  <a href={`#${t.id}`} className="flex min-h-11 items-center font-label text-body-md text-ink-secondary hover:text-ink">
                     {t.text}
                   </a>
                 </li>

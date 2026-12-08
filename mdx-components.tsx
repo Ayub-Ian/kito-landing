@@ -51,8 +51,14 @@ const components: MDXComponents = {
   hr: () => <hr className="my-gutter-xl border-border" />,
   blockquote: (props) => <blockquote className="my-gutter-md border-l-2 border-primary pl-gutter-md text-ink" {...props} />,
   table: (props) => (
-    <div className="my-gutter-lg overflow-x-auto rounded-xl border border-border bg-surface">
-      <table className="w-full border-collapse text-left" {...props} />
+    <div className="relative my-gutter-lg rounded-xl border border-border bg-surface">
+      <div className="overflow-x-auto rounded-xl">
+        <table className="w-full border-collapse text-left" {...props} />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-8 rounded-r-xl bg-gradient-to-l from-surface to-transparent md:hidden"
+      />
     </div>
   ),
   thead: (props) => <thead className="border-b border-border bg-paper" {...props} />,

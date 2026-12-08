@@ -5,10 +5,10 @@ import { IconCircle } from '@/components/IconCircle';
 import { getWhatsAppNumberUrl, siteConfig } from '@/lib/site';
 
 const contactLinkClasses =
-  'font-title text-title-md text-ink tabular-nums transition-colors duration-state-change hover:text-primary';
+  'min-w-0 break-words font-title text-title-md text-ink tabular-nums transition-colors duration-state-change hover:text-primary';
 
 const actionLinkClasses =
-  'inline-flex items-center gap-gutter-xs font-label text-label-md text-primary transition-opacity duration-state-change hover:opacity-80';
+  'inline-flex min-h-11 items-center gap-gutter-xs font-label text-label-md text-primary xl:min-h-0 transition-opacity duration-state-change hover:opacity-80';
 
 type ChannelCardProps = {
   icon: LucideIcon;
@@ -23,11 +23,11 @@ function ChannelCard({ icon, title, body, children }: ChannelCardProps) {
       <div className="flex flex-col gap-gutter-md">
         <IconCircle icon={icon} />
         <div className="flex flex-col gap-gutter-xs">
-          <h2 className="font-headline text-headline-sm text-ink">{title}</h2>
+          <h2 className="font-headline text-headline-sm-mobile text-ink md:text-headline-sm">{title}</h2>
           <p className="font-body text-body-md text-pretty text-ink-secondary">{body}</p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-gutter-md border-t border-border pt-gutter-md">
+      <div className="flex flex-col items-start gap-gutter-md border-t border-border pt-gutter-md sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         {children}
       </div>
     </Card>
@@ -36,8 +36,8 @@ function ChannelCard({ icon, title, body, children }: ChannelCardProps) {
 
 export function ContactChannels() {
   return (
-    <section className="border-t border-border py-section-lg md:py-section-xl">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-gutter-lg px-gutter-lg md:grid-cols-2 md:px-gutter-xl">
+    <section className="border-t border-border py-16 md:py-20 lg:py-section-xl">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-gutter-lg px-5 sm:px-6 md:grid-cols-2 lg:px-8">
         <ChannelCard
           icon={Store}
           title="For venues"

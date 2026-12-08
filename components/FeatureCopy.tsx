@@ -12,7 +12,7 @@ export function FeatureCopy({
   icon,
   title,
   body,
-  headingClassName = 'font-headline text-title-md text-ink',
+  headingClassName = 'font-headline text-headline-sm-mobile text-ink md:text-title-md',
 }: FeatureCopyProps) {
   return (
     <div className="flex flex-col gap-gutter-sm">

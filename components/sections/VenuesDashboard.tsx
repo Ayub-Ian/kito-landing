@@ -67,8 +67,14 @@ function DashboardPanel() {
 
       <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-12">
         <div className="grid grid-cols-2 gap-gutter-sm md:col-span-7">
-          {tables.map((table) => (
-            <div key={table.id} className="flex flex-col gap-gutter-sm rounded-lg border border-border bg-paper p-gutter-md">
+          {tables.map((table, index) => (
+            <div
+              key={table.id}
+              className={cn(
+                'flex flex-col gap-gutter-sm rounded-lg border border-border bg-paper p-gutter-md',
+                index >= 4 && 'hidden sm:flex',
+              )}
+            >
               <div className="flex items-center justify-between gap-gutter-xs">
                 <span className="shrink-0 font-label text-label-md text-ink">{table.id}</span>
                 <span className={cn('shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm', statusClasses[table.status])}>
@@ -104,8 +110,8 @@ function DashboardPanel() {
 
 export function VenuesDashboard() {
   return (
-    <section id="for-venues" className="scroll-mt-24 border-t border-border py-section-lg md:py-section-xl">
-      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-lg md:px-gutter-xl">
+    <section id="for-venues" className="scroll-mt-24 border-t border-border py-16 md:py-20 lg:py-section-xl">
+      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <SectionHeading>Know when every bill is settled.</SectionHeading>
         </div>

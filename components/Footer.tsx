@@ -8,7 +8,7 @@ type FooterLink = { href: string; label: string };
 type FooterGroup = { label: string; links: readonly FooterLink[] };
 
 const linkClasses =
-  'font-body text-body-sm text-outline transition-colors duration-state-change hover:text-on-ink';
+  'font-body text-body-md text-outline transition-colors duration-state-change hover:text-on-ink md:text-body-sm';
 
 function FooterLinkItem({ href, label }: FooterLink) {
   if (href.startsWith('/')) {
@@ -66,7 +66,7 @@ export function Footer() {
 
   return (
     <footer className="w-full border-t border-ink-border bg-ink py-section-md text-on-ink">
-      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-lg md:px-gutter-xl">
+      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Kito home" className="inline-flex shrink-0 items-center">
           <KitoLogo variant="paper" className="h-6 w-auto" />
         </Link>
@@ -87,11 +87,11 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-gutter-md border-t border-ink-border pt-gutter-lg sm:flex-row sm:items-center">
           <div className="flex items-center gap-gutter-sm">
             <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-on-ink" strokeWidth={1.75} />
-            <p className="font-body text-body-sm text-outline">
+            <p className="font-body text-body-md text-outline md:text-body-sm">
               {`Kito is a product of ${siteConfig.companyName} · ${siteConfig.location}`}
             </p>
           </div>
-          <p className="font-body text-body-sm text-outline">{`© ${year} Kito`}</p>
+          <p className="font-body text-body-md text-outline md:text-body-sm">{`© ${year} Kito`}</p>
         </div>
       </div>
     </footer>

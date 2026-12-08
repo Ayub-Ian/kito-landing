@@ -10,7 +10,7 @@ const assurances = [
 export function ReassuranceRow() {
   return (
     <section className="w-full border-t border-border bg-paper py-section-md">
-      <ul className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-lg px-gutter-lg md:grid-cols-3 md:px-gutter-xl">
+      <ul className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-lg px-5 sm:px-6 md:grid-cols-3 lg:px-8">
         {assurances.map(({ icon, label }) => (
           <li key={label} className="flex items-center gap-gutter-md">
             <IconCircle icon={icon} />

@@ -4,19 +4,19 @@ import { getWhatsAppUrl, siteConfig } from '@/lib/site';
 
 export function WhatsAppBand() {
   return (
-    <section id="whatsapp-band" className="w-full scroll-mt-24 bg-ink py-section-xl text-on-ink">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-lg md:px-gutter-xl lg:grid-cols-12">
+    <section id="whatsapp-band" className="w-full scroll-mt-24 bg-ink py-16 text-on-ink md:py-20 lg:py-section-xl">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col items-start gap-gutter-xl lg:col-span-8">
           <h2 className="max-w-3xl font-display text-display-lg-mobile text-balance text-on-ink md:text-display-lg">
             Fastest reply? Message us on WhatsApp.
           </h2>
 
-          <div className="flex flex-wrap items-center gap-gutter-md">
-            <Button href={getWhatsAppUrl()} external>
+          <div className="flex w-full flex-col gap-gutter-md sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href={getWhatsAppUrl()} external className="w-full sm:w-auto">
               <MessageCircle aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
               Chat on WhatsApp
             </Button>
-            <Button href={siteConfig.bookingUrl} external variant="secondary-dark">
+            <Button href={siteConfig.bookingUrl} external variant="secondary-dark" className="w-full sm:w-auto">
               <Calendar aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
               Book a demo
             </Button>

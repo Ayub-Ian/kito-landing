@@ -10,7 +10,7 @@ function BrandMotif() {
       aria-hidden="true"
       viewBox="0 0 640 640"
       fill="currentColor"
-      className="pointer-events-none absolute -right-44 top-6 h-[620px] w-[620px] select-none text-border"
+      className="pointer-events-none absolute -right-32 top-6 hidden h-[420px] w-[420px] select-none text-border md:block lg:-right-44 lg:h-[620px] lg:w-[620px]"
     >
       <path
         fillRule="evenodd"
@@ -99,10 +99,10 @@ function WhatsAppChatMockup() {
 
 export function ContactHero() {
   return (
-    <section className="relative overflow-hidden pb-section-lg pt-section-md md:pb-section-xl md:pt-section-lg">
+    <section className="relative overflow-hidden py-16 md:py-20 lg:pb-section-xl lg:pt-section-lg">
       <BrandMotif />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-lg md:px-gutter-xl lg:grid-cols-12">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col items-start gap-gutter-lg lg:col-span-6">
           <span className="inline-flex items-center gap-gutter-sm rounded-full border border-border bg-surface px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider text-ink-secondary">
             <span className="h-1.5 w-1.5 rounded-full bg-amber" />
@@ -117,7 +117,7 @@ export function ContactHero() {
         </div>
 
         <div className="flex justify-center lg:col-span-6 lg:justify-end">
-          <div className="w-full max-w-sm">
+          <div className="w-full max-w-[360px] lg:max-w-sm">
             <WhatsAppChatMockup />
           </div>
         </div>

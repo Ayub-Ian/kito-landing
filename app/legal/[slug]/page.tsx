@@ -36,7 +36,7 @@ export default async function LegalDocumentPage({ params }: LegalDocumentPagePro
 
   return (
     <main id="main" className="flex-1">
-      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-lg py-section-md md:px-gutter-xl md:py-section-lg">
+      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 py-16 sm:px-6 md:py-20 lg:px-8 lg:py-section-lg">
         <LegalDocHeader doc={doc} />
 
         <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">

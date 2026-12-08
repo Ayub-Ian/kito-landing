@@ -1,14 +1,16 @@
 import { Button } from '@/components/Button';
 import { SectionHeading } from '@/components/SectionHeading';
 
+const integrationLabel = 'Kito connects your existing ePOS such as Odoo or Syrve directly to guest table payments';
+
 function IntegrationDiagram() {
   return (
     <svg
       role="img"
-      aria-label="Kito connects your existing ePOS such as Odoo or Syrve directly to guest table payments"
+      aria-label={integrationLabel}
       viewBox="0 0 560 280"
       fill="none"
-      className="h-auto w-full max-w-[560px]"
+      className="hidden h-auto w-full max-w-[560px] sm:block"
     >
       <g stroke="#0A7454" strokeWidth={1.5} strokeDasharray="4 4" strokeLinecap="round">
         <path d="M156 64 C204 64 212 108 256 108" />
@@ -81,10 +83,71 @@ function IntegrationDiagram() {
   );
 }
 
+function IntegrationDiagramVertical() {
+  return (
+    <svg
+      role="img"
+      aria-label={integrationLabel}
+      viewBox="0 0 320 420"
+      fill="none"
+      className="block h-auto w-full max-w-[320px] sm:hidden"
+    >
+      <g stroke="#0A7454" strokeWidth={1.5} strokeDasharray="4 4" strokeLinecap="round">
+        <path d="M48 44 V76 H272 V44 M160 76 V108 M160 232 V262" />
+      </g>
+
+      <g fill="#0A7454">
+        <circle cx="160" cy="92" r="2.75" />
+        <circle cx="160" cy="246" r="2.75" />
+      </g>
+
+      <text x="172" y="96" fill="#0A7454" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={600}>
+        Orders in
+      </text>
+      <text x="172" y="250" fill="#5C5A54" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={500}>
+        Payments back
+      </text>
+
+      <rect x="0" y="0" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#E2DED5" strokeWidth={1} />
+      <text x="48" y="27" textAnchor="middle" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={13} fontWeight={600}>
+        Odoo
+      </text>
+
+      <rect x="112" y="0" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#E2DED5" strokeWidth={1} />
+      <text x="160" y="27" textAnchor="middle" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={13} fontWeight={600}>
+        Syrve
+      </text>
+
+      <rect x="224" y="0" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#E2DED5" strokeWidth={1} />
+      <text x="272" y="27" textAnchor="middle" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={13} fontWeight={600}>
+        Your ePOS
+      </text>
+
+      <circle cx="160" cy="170" r="62" fill="#E6F4ED" opacity={0.5} />
+      <circle cx="160" cy="170" r="48" fill="#E6F4ED" />
+      <circle cx="160" cy="170" r="22" stroke="#0A7454" strokeWidth={3.5} />
+      <path d="M160 157 L173 170 L160 183 L147 170 Z" fill="#0A7454" />
+
+      <rect x="104" y="262" width="112" height="150" rx="18" fill="#FFFFFF" stroke="#0E0E0F" strokeWidth={2} />
+      <text x="160" y="296" textAnchor="middle" fill="#5C5A54" fontFamily="Inter, sans-serif" fontSize={11} fontWeight={500}>
+        Table 12
+      </text>
+      <text x="160" y="322" textAnchor="middle" fill="#0E0E0F" fontFamily="Unbounded, sans-serif" fontSize={13.5} fontWeight={600}>
+        KES 4,500
+      </text>
+      <line x1="124" y1="338" x2="196" y2="338" stroke="#E2DED5" strokeWidth={1} />
+      <rect x="120" y="352" width="80" height="28" rx="14" fill="#0A7454" />
+      <text x="160" y="370" textAnchor="middle" fill="#FFFFFF" fontFamily="Inter, sans-serif" fontSize={11.5} fontWeight={600}>
+        Pay
+      </text>
+    </svg>
+  );
+}
+
 export function IntegrationBand() {
   return (
-    <section className="w-full border-y border-border bg-surface py-section-lg">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-lg md:px-gutter-xl lg:grid-cols-12">
+    <section className="w-full border-y border-border bg-surface py-16 md:py-20 lg:py-section-lg">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col items-start gap-gutter-md lg:col-span-5">
           <SectionHeading>Works with the ePOS you already use.</SectionHeading>
           <p className="font-body text-body-lg text-pretty text-ink-secondary">
@@ -95,8 +158,9 @@ export function IntegrationBand() {
           </Button>
         </div>
 
-        <div className="flex justify-center lg:col-span-7 lg:justify-end">
+        <div className="flex w-full justify-center lg:col-span-7 lg:justify-end">
           <IntegrationDiagram />
+          <IntegrationDiagramVertical />
         </div>
       </div>
     </section>

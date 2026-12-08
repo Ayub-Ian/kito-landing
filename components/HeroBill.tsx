@@ -71,7 +71,7 @@ export function HeroBill() {
               aria-pressed={isSelected}
               onClick={() => setSelectedSplit(option.id)}
               className={cn(
-                'rounded-md border px-gutter-sm py-gutter-xs font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                'min-h-11 xl:min-h-0 rounded-md border px-gutter-sm py-gutter-xs font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                 isSelected ? 'border-border bg-surface text-ink' : 'border-transparent text-ink-secondary hover:text-ink',
               )}
             >

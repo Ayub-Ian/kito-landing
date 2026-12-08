@@ -12,8 +12,8 @@ export function LegalDocHeader({ doc }: LegalDocHeaderProps) {
         <LegalIcon name={doc.icon} className="h-5 w-5 text-primary" />
       </span>
       <p className="font-label text-label-sm uppercase tracking-wider text-primary">LEGAL</p>
-      <h1 className="font-headline text-headline-lg-mobile text-balance text-ink md:text-headline-lg">{doc.title}</h1>
-      <p className="font-body text-body-sm text-ink-secondary">
+      <h1 className="font-headline text-display-lg-mobile text-balance text-ink md:text-headline-lg">{doc.title}</h1>
+      <p className="font-body text-body-md text-ink-secondary md:text-body-sm">
         {`Effective ${formatLegalDate(doc.effective)} · Last updated ${formatLegalDate(doc.updated)}`}
       </p>
       {doc.draft && (

@@ -5,6 +5,7 @@ import { Card } from '@/components/Card';
 import { FeatureCopy } from '@/components/FeatureCopy';
 import { KitoLogo } from '@/components/KitoLogo';
 import { SectionHeading } from '@/components/SectionHeading';
+import { StepCarousel } from '@/components/sections/StepCarousel';
 
 const tableGrainPaths = [
   'M0 28 Q90 24 180 29 T360 26',
@@ -136,8 +137,8 @@ const stepHeadingClasses = 'font-headline text-headline-sm text-ink';
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-24 border-t border-border py-section-lg md:py-section-xl">
-      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-lg md:px-gutter-xl">
+    <section id="how-it-works" className="scroll-mt-24 border-t border-border py-16 md:py-20 lg:py-section-xl">
+      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-gutter-md md:flex-row md:items-end">
           <SectionHeading>Scan. Split. Pay.</SectionHeading>
           <Button href="/contact" className="w-fit">
@@ -145,7 +146,7 @@ export function HowItWorks() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
+        <StepCarousel>
           <Card>
             <TableStage>
               <ScanIllustration />
@@ -181,7 +182,7 @@ export function HowItWorks() {
               headingClassName={stepHeadingClasses}
             />
           </Card>
-        </div>
+        </StepCarousel>
       </div>
     </section>
   );
