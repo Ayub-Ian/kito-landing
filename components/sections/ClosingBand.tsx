@@ -10,7 +10,7 @@ export function ClosingBand() {
         </h2>
 
         <div className="flex w-full flex-col gap-gutter-md sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-          <Button href={siteConfig.bookingUrl} external className="w-full sm:w-auto">
+          <Button href={siteConfig.bookingUrl} external variant="primary-inverse" className="w-full sm:w-auto">
             Book a demo
           </Button>
           <Button href={getWhatsAppUrl()} variant="secondary-dark" external className="w-full sm:w-auto">

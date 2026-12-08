@@ -8,11 +8,11 @@ type LegalDocHeaderProps = {
 export function LegalDocHeader({ doc }: LegalDocHeaderProps) {
   return (
     <header className="flex flex-col gap-gutter-md">
-      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-container">
-        <LegalIcon name={doc.icon} className="h-5 w-5 text-primary" />
+      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-subtle">
+        <LegalIcon name={doc.icon} className="h-5 w-5 text-ink" />
       </span>
-      <p className="font-label text-label-sm uppercase tracking-wider text-primary">LEGAL</p>
-      <h1 className="font-headline text-display-lg-mobile text-balance text-ink md:text-headline-lg">{doc.title}</h1>
+      <p className="font-label text-label-sm uppercase tracking-wider text-ink-secondary">LEGAL</p>
+      <h1 className="font-display text-display-lg-mobile text-balance text-ink md:text-headline-lg">{doc.title}</h1>
       <p className="font-body text-body-md text-ink-secondary md:text-body-sm">
         {`Effective ${formatLegalDate(doc.effective)} · Last updated ${formatLegalDate(doc.updated)}`}
       </p>

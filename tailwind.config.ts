@@ -17,6 +17,7 @@ const config = {
         'on-surface-subtle': '#0E0E0F',
         border: '#E2DED5',
         ink: '#0E0E0F',
+        'ink-hover': '#2A2A2C',
         'on-ink': '#F6F4EF',
         'ink-secondary': '#5C5A54',
         'ink-muted': '#797770',
@@ -53,7 +54,7 @@ const config = {
       },
       fontFamily: {
         display: ['var(--font-unbounded)', 'sans-serif'],
-        headline: ['var(--font-unbounded)', 'sans-serif'],
+        headline: ['var(--font-inter)', 'sans-serif'],
         title: ['var(--font-inter)', 'sans-serif'],
         body: ['var(--font-inter)', 'sans-serif'],
         label: ['var(--font-inter)', 'sans-serif'],
@@ -77,6 +78,10 @@ const config = {
         'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
         'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
         'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        eyebrow: ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'section-title': ['40px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'card-title': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
       },
       transitionDuration: {
         'state-change': '150ms',

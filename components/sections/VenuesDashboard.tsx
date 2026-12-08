@@ -1,6 +1,7 @@
 import { Bell, RefreshCw, Wallet } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { FeatureCopy } from '@/components/FeatureCopy';
+import { KitoLogo } from '@/components/KitoLogo';
 import { SectionHeading } from '@/components/SectionHeading';
 import { cn } from '@/lib/utils';
 
@@ -56,6 +57,7 @@ function DashboardPanel() {
     <div className="flex flex-col gap-gutter-lg rounded-xl border border-border bg-surface p-gutter-lg md:p-gutter-xl lg:col-span-8">
       <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
         <div className="flex items-center gap-gutter-sm">
+          <KitoLogo asset="symbol-ink" className="h-5 w-5" />
           <span className="font-title text-title-md text-ink">Main Dining Floor</span>
           <span className="inline-flex items-center gap-gutter-xs rounded-full bg-amber-container px-gutter-sm py-gutter-xs font-label text-label-sm text-on-amber-container">
             <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
@@ -89,7 +91,7 @@ function DashboardPanel() {
         <div className="flex flex-col gap-gutter-md rounded-lg border border-border bg-paper p-gutter-md md:col-span-5">
           <div className="flex items-center justify-between">
             <span className="font-label text-label-md text-ink">Live payments</span>
-            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
           </div>
           <ul className="flex flex-col gap-gutter-sm">
             {livePayments.map((payment) => (
@@ -112,9 +114,12 @@ export function VenuesDashboard() {
   return (
     <section id="for-venues" className="scroll-mt-24 border-t border-border py-16 md:py-20 lg:py-section-xl">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <SectionHeading>Know when every bill is settled.</SectionHeading>
-        </div>
+        <SectionHeading
+          eyebrow="Live dashboard"
+          description="Every table, every payment, live on one screen."
+        >
+          Know when every bill is settled.
+        </SectionHeading>
 
         <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
           <DashboardPanel />
@@ -126,12 +131,7 @@ export function VenuesDashboard() {
                   key={point.title}
                   className={cn('flex flex-col gap-gutter-xs', index < venuePoints.length - 1 && 'border-b border-border pb-gutter-md')}
                 >
-                  <FeatureCopy
-                    icon={point.icon}
-                    title={point.title}
-                    body={point.body}
-                    headingClassName="font-title text-title-md text-ink"
-                  />
+                  <FeatureCopy icon={point.icon} title={point.title} body={point.body} />
                 </div>
               ))}
             </div>

@@ -70,7 +70,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
           <Link
             href="/contact"
             onClick={closeMenu}
-            className="mt-gutter-md inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-gutter-lg py-gutter-md font-label text-label-lg text-on-primary transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="mt-gutter-md inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-gutter-lg py-gutter-md font-label text-label-lg text-on-ink transition-colors duration-state-change hover:bg-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             Talk to us
           </Link>

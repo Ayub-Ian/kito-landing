@@ -1,4 +1,3 @@
-import { MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { KitoLogo } from '@/components/KitoLogo';
 import { getLegalDocs } from '@/lib/legal';
@@ -68,7 +67,7 @@ export function Footer() {
     <footer className="w-full border-t border-ink-border bg-ink py-section-md text-on-ink">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Kito home" className="inline-flex shrink-0 items-center">
-          <KitoLogo variant="paper" className="h-6 w-auto" />
+          <KitoLogo asset="lockup-paper" className="h-7 w-auto" />
         </Link>
 
         <div className="grid grid-cols-2 gap-gutter-xl md:grid-cols-4">
@@ -86,7 +85,7 @@ export function Footer() {
 
         <div className="flex flex-col justify-between gap-gutter-md border-t border-ink-border pt-gutter-lg sm:flex-row sm:items-center">
           <div className="flex items-center gap-gutter-sm">
-            <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-on-ink" strokeWidth={1.75} />
+            <KitoLogo asset="symbol-paper" className="h-4 w-4 shrink-0" />
             <p className="font-body text-body-md text-outline md:text-body-sm">
               {`Kito is a product of ${siteConfig.companyName} · ${siteConfig.location}`}
             </p>

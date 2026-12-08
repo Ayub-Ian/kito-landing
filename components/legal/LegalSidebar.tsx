@@ -65,7 +65,7 @@ export function LegalSidebar({ docs, current, toc }: Props) {
             id="legal-doc"
             value={current}
             onChange={(e) => router.push(`/legal/${e.target.value}`)}
-            className="min-h-11 w-full appearance-none rounded-full border border-border bg-surface py-gutter-sm pl-gutter-md pr-10 font-label text-body-reading text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-11 w-full appearance-none rounded-full border border-border bg-surface py-gutter-sm pl-gutter-md pr-10 font-label text-body-reading text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             {docs.map((d) => (
               <option key={d.slug} value={d.slug}>
@@ -108,10 +108,10 @@ export function LegalSidebar({ docs, current, toc }: Props) {
                     aria-current={isCurrent ? 'page' : undefined}
                     className={
                       'flex items-center gap-gutter-sm rounded-full px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ' +
-                      (isCurrent ? 'bg-primary-container text-on-primary-container' : 'text-ink-secondary hover:bg-surface hover:text-ink')
+                      (isCurrent ? 'bg-ink text-on-ink' : 'text-ink-secondary hover:bg-surface hover:text-ink')
                     }
                   >
-                    <LegalIcon name={d.icon} className={'h-4 w-4 shrink-0 ' + (isCurrent ? 'text-primary' : '')} />
+                    <LegalIcon name={d.icon} className={'h-4 w-4 shrink-0 ' + (isCurrent ? 'text-on-ink' : '')} />
                     {d.label}
                   </Link>
                 </li>
@@ -134,7 +134,7 @@ export function LegalSidebar({ docs, current, toc }: Props) {
                       aria-current={isActive ? 'location' : undefined}
                       className={
                         '-ml-px block border-l-2 py-gutter-xs pl-gutter-md font-label text-label-md transition-colors duration-state-change ' +
-                        (isActive ? 'border-primary font-semibold text-primary' : 'border-transparent text-ink-secondary hover:text-ink')
+                        (isActive ? 'border-ink font-semibold text-ink' : 'border-transparent text-ink-secondary hover:text-ink')
                       }
                     >
                       <span className="mr-1.5 tabular-nums text-ink-muted">{i + 1}</span>

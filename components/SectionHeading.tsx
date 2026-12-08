@@ -3,20 +3,22 @@ import { cn } from '@/lib/utils';
 
 type SectionHeadingProps = {
   id?: string;
+  eyebrow: string;
+  description?: string;
   className?: string;
   children: ReactNode;
 };
 
-export function SectionHeading({ id, className, children }: SectionHeadingProps) {
+export function SectionHeading({ id, eyebrow, description, className, children }: SectionHeadingProps) {
   return (
-    <h2
-      id={id}
-      className={cn(
-        'font-headline text-headline-lg-mobile text-balance text-ink md:text-headline-lg',
-        className,
+    <div className={cn('flex max-w-[640px] flex-col gap-gutter-sm', className)}>
+      <p className="font-title text-eyebrow uppercase text-ink-secondary">{eyebrow}</p>
+      <h2 id={id} className="font-title text-section-title-mobile text-balance text-ink md:text-section-title">
+        {children}
+      </h2>
+      {description && (
+        <p className="max-w-[560px] font-body text-body-lg text-pretty text-ink-secondary">{description}</p>
       )}
-    >
-      {children}
-    </h2>
+    </div>
   );
 }

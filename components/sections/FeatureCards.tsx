@@ -11,12 +11,12 @@ export function FeatureCards() {
   return (
     <section className="py-16 md:py-20 lg:py-section-xl">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-gutter-md md:flex-row md:items-end">
-          <SectionHeading>Keep the floor flowing.</SectionHeading>
-          <Button href="/contact" variant="text-link">
-            Talk to us
-          </Button>
-        </div>
+        <SectionHeading
+          eyebrow="For your team"
+          description="Live bills, flexible splits and faster turns, without the wait."
+        >
+          Keep the floor flowing.
+        </SectionHeading>
 
         <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
           <Card>
@@ -88,6 +88,10 @@ export function FeatureCards() {
             />
           </Card>
         </div>
+
+        <Button href="/contact" className="self-start">
+          Talk to us
+        </Button>
       </div>
     </section>
   );

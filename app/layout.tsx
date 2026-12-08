@@ -55,7 +55,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${unbounded.variable} ${inter.variable} scroll-smooth bg-paper`}>
-      <body className="flex min-h-screen flex-col bg-paper font-body text-on-paper antialiased selection:bg-primary-container selection:text-on-primary-container">
+      <body className="flex min-h-screen flex-col bg-paper font-body text-on-paper antialiased selection:bg-surface-subtle selection:text-ink">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-gutter-md focus:top-gutter-md focus:z-50 focus:rounded-full focus:bg-ink focus:px-gutter-md focus:py-gutter-sm focus:text-on-ink"

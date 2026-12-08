@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-type ButtonVariant = 'primary' | 'secondary' | 'secondary-dark' | 'text-link';
+type ButtonVariant = 'primary' | 'primary-inverse' | 'secondary' | 'secondary-dark' | 'text-link';
 type ButtonSize = 'sm' | 'md';
 
 type ButtonProps = {
@@ -19,12 +19,15 @@ const baseClasses =
   'inline-flex min-h-11 xl:min-h-0 items-center justify-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'rounded-full bg-primary text-on-primary hover:opacity-90 focus-visible:ring-primary',
+  primary: 'rounded-full bg-ink text-on-ink hover:bg-ink-hover focus-visible:ring-ink',
+  'primary-inverse':
+    'rounded-full bg-paper text-ink hover:bg-surface-subtle focus-visible:ring-on-ink focus-visible:ring-offset-ink',
   secondary:
     'rounded-full border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:ring-ink',
   'secondary-dark':
     'rounded-full border border-ink-border bg-transparent text-on-ink hover:bg-ink-border focus-visible:ring-on-ink focus-visible:ring-offset-ink',
-  'text-link': 'rounded-sm text-primary hover:opacity-80 focus-visible:ring-primary focus-visible:ring-offset-0',
+  'text-link':
+    'rounded-sm text-ink underline-offset-4 hover:underline focus-visible:ring-ink focus-visible:ring-offset-0',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

@@ -11,12 +11,12 @@ function ShortVersion({ children }: { children: ReactNode }) {
   return (
     <aside className="not-prose mb-gutter-xl rounded-xl border border-border bg-surface p-gutter-xl">
       <div className="mb-gutter-md flex items-center gap-gutter-sm">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-container">
-          <Info className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden />
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-subtle">
+          <Info className="h-4 w-4 text-ink" strokeWidth={1.75} aria-hidden />
         </span>
         <p className="font-headline text-headline-sm text-ink">The short version</p>
       </div>
-      <div className="[&_li]:relative [&_li]:pl-gutter-md [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[11px] [&_li]:before:h-1.5 [&_li]:before:w-1.5 [&_li]:before:rounded-full [&_li]:before:bg-primary [&_li]:text-ink [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:flex-col [&_ul]:gap-gutter-sm [&_ul]:p-0">
+      <div className="[&_li]:relative [&_li]:pl-gutter-md [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[11px] [&_li]:before:h-1.5 [&_li]:before:w-1.5 [&_li]:before:rounded-full [&_li]:before:bg-ink [&_li]:text-ink [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:flex-col [&_ul]:gap-gutter-sm [&_ul]:p-0">
         {children}
       </div>
     </aside>
@@ -26,8 +26,8 @@ function ShortVersion({ children }: { children: ReactNode }) {
 function Callout({ children }: { children: ReactNode }) {
   return (
     <div className="my-gutter-lg flex items-start gap-gutter-md rounded-xl border border-border bg-surface p-gutter-lg">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-container">
-        <ShieldCheck className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden />
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-subtle">
+        <ShieldCheck className="h-4 w-4 text-ink" strokeWidth={1.75} aria-hidden />
       </span>
       <div className="font-body text-body-reading text-ink [&>p]:m-0">{children}</div>
     </div>
@@ -43,13 +43,13 @@ const components: MDXComponents = {
   ),
   h3: (props) => <h3 className="mt-gutter-lg scroll-mt-28 font-title text-title-md text-ink" {...props} />,
   p: (props) => <p className="my-gutter-md font-body text-body-reading text-ink-secondary" {...props} />,
-  ul: (props) => <ul className="my-gutter-md list-disc space-y-gutter-xs pl-6 text-body-reading text-ink-secondary marker:text-primary" {...props} />,
+  ul: (props) => <ul className="my-gutter-md list-disc space-y-gutter-xs pl-6 text-body-reading text-ink-secondary marker:text-ink" {...props} />,
   ol: (props) => <ol className="my-gutter-md list-decimal space-y-gutter-xs pl-6 text-body-reading text-ink-secondary marker:text-ink-secondary" {...props} />,
   li: (props) => <li className="pl-1" {...props} />,
   strong: (props) => <strong className="font-semibold text-ink" {...props} />,
-  a: (props) => <a className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary" {...props} />,
+  a: (props) => <a className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink" {...props} />,
   hr: () => <hr className="my-gutter-xl border-border" />,
-  blockquote: (props) => <blockquote className="my-gutter-md border-l-2 border-primary pl-gutter-md text-ink" {...props} />,
+  blockquote: (props) => <blockquote className="my-gutter-md border-l-2 border-ink pl-gutter-md text-ink" {...props} />,
   table: (props) => (
     <div className="relative my-gutter-lg rounded-xl border border-border bg-surface">
       <div className="overflow-x-auto rounded-xl">

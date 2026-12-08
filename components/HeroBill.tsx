@@ -44,7 +44,7 @@ export function HeroBill() {
             LIVE
           </span>
         </div>
-        <KitoLogo variant="ink" className="h-4 w-auto opacity-80" />
+        <KitoLogo asset="symbol-ink" className="h-5 w-5" />
       </div>
 
       <ul className="flex flex-col gap-gutter-sm">
@@ -71,7 +71,7 @@ export function HeroBill() {
               aria-pressed={isSelected}
               onClick={() => setSelectedSplit(option.id)}
               className={cn(
-                'min-h-11 xl:min-h-0 rounded-md border px-gutter-sm py-gutter-xs font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                'min-h-11 xl:min-h-0 rounded-md border px-gutter-sm py-gutter-xs font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink',
                 isSelected ? 'border-border bg-surface text-ink' : 'border-transparent text-ink-secondary hover:text-ink',
               )}
             >
@@ -90,7 +90,7 @@ export function HeroBill() {
 
       <button
         type="button"
-        className="inline-flex w-full items-center justify-center rounded-full bg-primary px-gutter-lg py-gutter-md font-label text-label-lg text-on-primary transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="inline-flex w-full items-center justify-center rounded-full bg-primary px-gutter-lg py-gutter-md font-label text-label-lg text-on-primary transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
       >
         <span className="tabular-nums">{`Pay ${shareLabel}`}</span>
       </button>

@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
+import { KitoLogo } from '@/components/KitoLogo';
 import { PhoneFrame } from '@/components/PhoneFrame';
 import { cn } from '@/lib/utils';
-
-const kitoMarkPath = 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 15.6L6.4 12 12 6.4 17.6 12 12 17.6z';
 
 function BrandMotif() {
   return (
@@ -34,12 +33,10 @@ function ChatMessage({ variant, time, children }: ChatMessageProps) {
       <div
         className={cn(
           'rounded-lg border border-border px-gutter-md py-gutter-sm',
-          isOutgoing ? 'rounded-tr-sm bg-primary-container' : 'rounded-tl-sm bg-surface',
+          isOutgoing ? 'rounded-tr-sm bg-ink' : 'rounded-tl-sm bg-surface',
         )}
       >
-        <p className={cn('font-body text-body-md text-pretty', isOutgoing ? 'text-on-primary-container' : 'text-ink')}>
-          {children}
-        </p>
+        <p className={cn('font-body text-body-md text-pretty', isOutgoing ? 'text-on-ink' : 'text-ink')}>{children}</p>
       </div>
       <span className="font-label text-label-sm tabular-nums text-ink-secondary">{time}</span>
     </div>
@@ -51,15 +48,13 @@ function WhatsAppChatMockup() {
     <PhoneFrame>
       <div className="flex items-center justify-between border-b border-border pb-gutter-md">
         <div className="flex items-center gap-gutter-sm">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-container">
-            <svg aria-hidden="true" className="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="currentColor">
-              <path fillRule="evenodd" d={kitoMarkPath} />
-            </svg>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-subtle">
+            <KitoLogo asset="symbol-ink" className="h-5 w-5" />
           </span>
           <div className="flex flex-col">
             <span className="font-title text-title-md text-ink">Kito Team</span>
             <span className="inline-flex items-center gap-gutter-xs font-body text-body-sm text-ink-secondary">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <span className="h-1.5 w-1.5 rounded-full bg-ink-secondary" />
               WhatsApp · Online
             </span>
           </div>
@@ -78,7 +73,7 @@ function WhatsAppChatMockup() {
 
       <div className="flex items-center justify-between gap-gutter-sm rounded-full border border-border bg-paper px-gutter-md py-gutter-sm">
         <span className="font-body text-body-sm text-ink-secondary">Message Kito on WhatsApp…</span>
-        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-on-ink">
           <svg
             aria-hidden="true"
             className="h-3.5 w-3.5"

@@ -26,7 +26,9 @@ export function VenueTypes() {
   return (
     <section className="border-t border-border py-16 md:py-20 lg:py-section-xl">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
-        <SectionHeading className="text-balance">Fast and casual, or fine and formal.</SectionHeading>
+        <SectionHeading eyebrow="Venues" description="Kito fits the pace of every kind of venue.">
+          Fast and casual, or fine and formal.
+        </SectionHeading>
 
         <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
           {venueTypes.map((venue, index) => (
@@ -37,7 +39,7 @@ export function VenueTypes() {
               <div className="flex flex-col gap-gutter-md">
                 <IconCircle icon={venue.icon} />
                 <div className="flex flex-col gap-gutter-xs">
-                  <h3 className="font-headline text-headline-sm-mobile text-ink md:text-headline-sm">{venue.title}</h3>
+                  <h3 className="font-title text-card-title text-ink">{venue.title}</h3>
                   <p className="font-body text-body-md text-pretty text-ink-secondary">{venue.body}</p>
                 </div>
               </div>

@@ -12,7 +12,7 @@ function IntegrationDiagram() {
       fill="none"
       className="hidden h-auto w-full max-w-[560px] sm:block"
     >
-      <g stroke="#0A7454" strokeWidth={1.5} strokeDasharray="4 4" strokeLinecap="round">
+      <g stroke="#CAC6BE" strokeWidth={1.5} strokeDasharray="4 4" strokeLinecap="round">
         <path d="M156 64 C204 64 212 108 256 108" />
         <path d="M156 122 L254 122" />
         <path d="M156 180 C204 180 212 136 256 136" />
@@ -25,11 +25,13 @@ function IntegrationDiagram() {
         <circle cx="205" cy="122" r="2.75" />
         <circle cx="186" cy="174" r="2.75" />
         <circle cx="222" cy="148" r="2.75" />
+      </g>
+      <g fill="#0E0E0F">
         <circle cx="384" cy="122" r="2.75" />
         <circle cx="408" cy="122" r="2.75" />
       </g>
 
-      <text x="206" y="48" textAnchor="middle" fill="#0A7454" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={600}>
+      <text x="206" y="48" textAnchor="middle" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={600}>
         Orders in →
       </text>
       <text x="206" y="206" textAnchor="middle" fill="#5C5A54" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={500}>
@@ -61,17 +63,17 @@ function IntegrationDiagram() {
         + more on request
       </text>
 
-      <circle cx="306" cy="122" r="62" fill="#E6F4ED" opacity={0.5} />
-      <circle cx="306" cy="122" r="48" fill="#E6F4ED" />
-      <circle cx="306" cy="122" r="22" stroke="#0A7454" strokeWidth={3.5} />
-      <path d="M306 109 L319 122 L306 135 L293 122 Z" fill="#0A7454" />
+      <circle cx="306" cy="122" r="62" fill="#EFECE4" opacity={0.5} />
+      <circle cx="306" cy="122" r="48" fill="#EFECE4" />
+      <circle cx="306" cy="122" r="22" stroke="#0E0E0F" strokeWidth={3.5} />
+      <path d="M306 109 L319 122 L306 135 L293 122 Z" fill="#0E0E0F" />
 
       <rect x="432" y="34" width="112" height="176" rx="18" fill="#FFFFFF" stroke="#0E0E0F" strokeWidth={2} />
       <rect x="472" y="44" width="32" height="3.5" rx="1.75" fill="#E2DED5" />
       <text x="488" y="84" textAnchor="middle" fill="#5C5A54" fontFamily="Inter, sans-serif" fontSize={11} fontWeight={500}>
         Table 12
       </text>
-      <text x="488" y="110" textAnchor="middle" fill="#0E0E0F" fontFamily="Unbounded, sans-serif" fontSize={13.5} fontWeight={600}>
+      <text x="488" y="110" textAnchor="middle" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={13.5} fontWeight={600}>
         KES 4,500
       </text>
       <line x1="450" y1="130" x2="526" y2="130" stroke="#E2DED5" strokeWidth={1} />
@@ -92,16 +94,14 @@ function IntegrationDiagramVertical() {
       fill="none"
       className="block h-auto w-full max-w-[320px] sm:hidden"
     >
-      <g stroke="#0A7454" strokeWidth={1.5} strokeDasharray="4 4" strokeLinecap="round">
+      <g stroke="#CAC6BE" strokeWidth={1.5} strokeDasharray="4 4" strokeLinecap="round">
         <path d="M48 44 V76 H272 V44 M160 76 V108 M160 232 V262" />
       </g>
 
-      <g fill="#0A7454">
-        <circle cx="160" cy="92" r="2.75" />
-        <circle cx="160" cy="246" r="2.75" />
-      </g>
+      <circle cx="160" cy="92" r="2.75" fill="#0A7454" />
+      <circle cx="160" cy="246" r="2.75" fill="#0E0E0F" />
 
-      <text x="172" y="96" fill="#0A7454" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={600}>
+      <text x="172" y="96" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={600}>
         Orders in
       </text>
       <text x="172" y="250" fill="#5C5A54" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={500}>
@@ -123,16 +123,16 @@ function IntegrationDiagramVertical() {
         Your ePOS
       </text>
 
-      <circle cx="160" cy="170" r="62" fill="#E6F4ED" opacity={0.5} />
-      <circle cx="160" cy="170" r="48" fill="#E6F4ED" />
-      <circle cx="160" cy="170" r="22" stroke="#0A7454" strokeWidth={3.5} />
-      <path d="M160 157 L173 170 L160 183 L147 170 Z" fill="#0A7454" />
+      <circle cx="160" cy="170" r="62" fill="#EFECE4" opacity={0.5} />
+      <circle cx="160" cy="170" r="48" fill="#EFECE4" />
+      <circle cx="160" cy="170" r="22" stroke="#0E0E0F" strokeWidth={3.5} />
+      <path d="M160 157 L173 170 L160 183 L147 170 Z" fill="#0E0E0F" />
 
       <rect x="104" y="262" width="112" height="150" rx="18" fill="#FFFFFF" stroke="#0E0E0F" strokeWidth={2} />
       <text x="160" y="296" textAnchor="middle" fill="#5C5A54" fontFamily="Inter, sans-serif" fontSize={11} fontWeight={500}>
         Table 12
       </text>
-      <text x="160" y="322" textAnchor="middle" fill="#0E0E0F" fontFamily="Unbounded, sans-serif" fontSize={13.5} fontWeight={600}>
+      <text x="160" y="322" textAnchor="middle" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={13.5} fontWeight={600}>
         KES 4,500
       </text>
       <line x1="124" y1="338" x2="196" y2="338" stroke="#E2DED5" strokeWidth={1} />
@@ -149,10 +149,12 @@ export function IntegrationBand() {
     <section className="w-full border-y border-border bg-surface py-16 md:py-20 lg:py-section-lg">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col items-start gap-gutter-md lg:col-span-5">
-          <SectionHeading>Works with the ePOS you already use.</SectionHeading>
-          <p className="font-body text-body-lg text-pretty text-ink-secondary">
-            Orders flow in, payments post back. No new hardware, no switching systems.
-          </p>
+          <SectionHeading
+            eyebrow="Integrations"
+            description="Orders flow in, payments post back. No new hardware, no switching systems."
+          >
+            Works with the ePOS you already use.
+          </SectionHeading>
           <Button href="/contact" className="mt-gutter-xs w-fit">
             Talk to us
           </Button>

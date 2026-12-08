@@ -5,10 +5,10 @@ import { IconCircle } from '@/components/IconCircle';
 import { getWhatsAppNumberUrl, siteConfig } from '@/lib/site';
 
 const contactLinkClasses =
-  'min-w-0 break-words font-title text-title-md text-ink tabular-nums transition-colors duration-state-change hover:text-primary';
+  'min-w-0 break-words font-title text-title-md text-ink tabular-nums transition-colors duration-state-change hover:underline underline-offset-4';
 
 const actionLinkClasses =
-  'inline-flex min-h-11 items-center gap-gutter-xs font-label text-label-md text-primary xl:min-h-0 transition-opacity duration-state-change hover:opacity-80';
+  'inline-flex min-h-11 items-center gap-gutter-xs font-label text-label-md text-ink xl:min-h-0 transition-colors duration-state-change hover:underline underline-offset-4';
 
 type ChannelCardProps = {
   icon: LucideIcon;
@@ -23,7 +23,7 @@ function ChannelCard({ icon, title, body, children }: ChannelCardProps) {
       <div className="flex flex-col gap-gutter-md">
         <IconCircle icon={icon} />
         <div className="flex flex-col gap-gutter-xs">
-          <h2 className="font-headline text-headline-sm-mobile text-ink md:text-headline-sm">{title}</h2>
+          <h2 className="font-title text-card-title text-ink">{title}</h2>
           <p className="font-body text-body-md text-pretty text-ink-secondary">{body}</p>
         </div>
       </div>

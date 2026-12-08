@@ -66,6 +66,7 @@ function ScanIllustration() {
         className="flex w-36 flex-col items-center gap-gutter-xs rounded-md border border-border bg-surface px-gutter-sm py-gutter-sm text-center"
         style={{ boxShadow: '0 18px 28px -8px rgba(14, 14, 15, 0.22)' }}
       >
+        <KitoLogo asset="lockup-ink" className="h-3.5 w-auto" />
         <span className="font-body text-[9px] leading-3 text-ink-secondary">Scan to see and pay your bill</span>
         <svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="currentColor" className="h-11 w-11 text-ink">
           <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm11-11h4v4h-4v-4zm6 0h4v4h-4v-4zm-6 6h4v4h-4v-4zm6 6h4v4h-4v-4zm-6 2h4v4h-4v-4zm10-6h4v4h-4v-4zm0 6h4v4h-4v-4z" />
@@ -81,9 +82,7 @@ function SplitIllustration() {
   return (
     <LyingPhone>
       <div className="grid grid-cols-3 rounded-full border border-border bg-paper p-0.5 text-center">
-        <span className="rounded-full bg-primary-container py-0.5 font-label text-[9px] leading-[14px] text-on-primary-container">
-          Equally
-        </span>
+        <span className="rounded-full bg-surface py-0.5 font-label text-[9px] leading-[14px] text-ink">Equally</span>
         <span className="py-0.5 font-label text-[9px] leading-[14px] text-ink-secondary">By item</span>
         <span className="py-0.5 font-label text-[9px] leading-[14px] text-ink-secondary">Custom</span>
       </div>
@@ -93,14 +92,14 @@ function SplitIllustration() {
             <div
               className={
                 guest.isActive
-                  ? 'flex h-8 w-8 items-center justify-center rounded-full border border-primary bg-primary-container'
+                  ? 'flex h-8 w-8 items-center justify-center rounded-full border border-ink bg-surface'
                   : 'flex h-8 w-8 items-center justify-center rounded-full border border-border bg-paper'
               }
             >
               <span
                 className={
                   guest.isActive
-                    ? 'font-label text-[10px] font-semibold text-primary'
+                    ? 'font-label text-[10px] font-semibold text-ink'
                     : 'font-label text-[10px] font-semibold text-ink-secondary'
                 }
               >
@@ -133,18 +132,16 @@ function PayIllustration() {
   );
 }
 
-const stepHeadingClasses = 'font-headline text-headline-sm text-ink';
-
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-24 border-t border-border py-16 md:py-20 lg:py-section-xl">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-gutter-md md:flex-row md:items-end">
-          <SectionHeading>Scan. Split. Pay.</SectionHeading>
-          <Button href="/contact" className="w-fit">
-            Talk to us
-          </Button>
-        </div>
+        <SectionHeading
+          eyebrow="How it works"
+          description="Guests settle their own share from the table in three quick steps."
+        >
+          Scan. Split. Pay.
+        </SectionHeading>
 
         <StepCarousel>
           <Card>
@@ -155,7 +152,6 @@ export function HowItWorks() {
               icon={ScanLine}
               title="Scan"
               body="Guests point their camera at the table QR to open their live bill in the browser."
-              headingClassName={stepHeadingClasses}
             />
           </Card>
 
@@ -167,7 +163,6 @@ export function HowItWorks() {
               icon={Split}
               title="Split"
               body="Everyone picks what they are paying for—equally, by item, or a custom amount."
-              headingClassName={stepHeadingClasses}
             />
           </Card>
 
@@ -179,10 +174,13 @@ export function HowItWorks() {
               icon={Smartphone}
               title="Pay"
               body="Guests settle in seconds from their phone and your floor sees the payment immediately."
-              headingClassName={stepHeadingClasses}
             />
           </Card>
         </StepCarousel>
+
+        <Button href="/contact" className="self-start">
+          Talk to us
+        </Button>
       </div>
     </section>
   );

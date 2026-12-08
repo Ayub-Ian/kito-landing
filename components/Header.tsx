@@ -13,7 +13,8 @@ export function Header() {
           aria-label="Kito home"
           className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         >
-          <KitoLogo variant="ink" priority className="h-7 w-auto" />
+          <KitoLogo asset="lockup-ink" priority className="hidden h-7 w-auto min-[360px]:block" />
+          <KitoLogo asset="wordmark-ink" className="h-7 w-auto min-[360px]:hidden" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-gutter-xl md:flex">
