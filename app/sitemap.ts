@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { getLegalDocs } from '@/lib/legal';
 import { siteConfig } from '@/lib/site';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const publishedLegalRoutes = getLegalDocs()
     .filter((doc) => !doc.draft)
