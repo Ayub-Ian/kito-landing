@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { FloatingCard } from '@/components/FloatingCard';
 import { HeroBill } from '@/components/HeroBill';
+import { KitoLogo } from '@/components/KitoLogo';
 import { cn } from '@/lib/utils';
 
 type StatusTone = 'primary' | 'amber' | 'settled';
@@ -35,18 +36,10 @@ function StatusChipContent({ tone, label }: { tone: StatusTone; label: string })
 
 function BrandMotif() {
   return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 640 640"
-      fill="currentColor"
-      className="pointer-events-none absolute -right-32 top-8 hidden h-[420px] w-[420px] select-none text-border opacity-60 md:block lg:-right-48 lg:h-[640px] lg:w-[640px]"
-    >
-      <path
-        fillRule="evenodd"
-        d="M320 18C153.2 18 18 153.2 18 320s135.2 302 302 302 302-135.2 302-302S486.8 18 320 18zm0 472.8L149.2 320 320 149.2 490.8 320 320 490.8z"
-      />
-    </svg>
+    <KitoLogo
+      asset="symbol-ink"
+      className="pointer-events-none absolute -right-32 top-8 hidden h-[420px] w-[420px] select-none opacity-[0.06] md:block lg:-right-48 lg:h-[640px] lg:w-[640px]"
+    />
   );
 }
 

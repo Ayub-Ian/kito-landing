@@ -65,8 +65,7 @@ function IntegrationDiagram() {
 
       <circle cx="306" cy="122" r="62" fill="#EFECE4" opacity={0.5} />
       <circle cx="306" cy="122" r="48" fill="#EFECE4" />
-      <circle cx="306" cy="122" r="22" stroke="#0E0E0F" strokeWidth={3.5} />
-      <path d="M306 109 L319 122 L306 135 L293 122 Z" fill="#0E0E0F" />
+      <image href="/brand/kito-symbol-ink.svg" x="296" y="112" width="20" height="20" />
 
       <rect x="432" y="34" width="112" height="176" rx="18" fill="#FFFFFF" stroke="#0E0E0F" strokeWidth={2} />
       <rect x="472" y="44" width="32" height="3.5" rx="1.75" fill="#E2DED5" />
@@ -125,8 +124,7 @@ function IntegrationDiagramVertical() {
 
       <circle cx="160" cy="170" r="62" fill="#EFECE4" opacity={0.5} />
       <circle cx="160" cy="170" r="48" fill="#EFECE4" />
-      <circle cx="160" cy="170" r="22" stroke="#0E0E0F" strokeWidth={3.5} />
-      <path d="M160 157 L173 170 L160 183 L147 170 Z" fill="#0E0E0F" />
+      <image href="/brand/kito-symbol-ink.svg" x="150" y="160" width="20" height="20" />
 
       <rect x="104" y="262" width="112" height="150" rx="18" fill="#FFFFFF" stroke="#0E0E0F" strokeWidth={2} />
       <text x="160" y="296" textAnchor="middle" fill="#5C5A54" fontFamily="Inter, sans-serif" fontSize={11} fontWeight={500}>

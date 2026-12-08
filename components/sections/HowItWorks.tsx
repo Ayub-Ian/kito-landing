@@ -63,10 +63,10 @@ function ScanIllustration() {
   return (
     <div className="relative z-10 flex flex-col items-center" style={{ transform: 'rotateX(10deg)' }}>
       <div
-        className="flex w-36 flex-col items-center gap-gutter-xs rounded-md border border-border bg-surface px-gutter-sm py-gutter-sm text-center"
+        className="flex w-36 flex-col items-center gap-gutter-md rounded-md border border-border bg-surface px-gutter-md py-gutter-md text-center"
         style={{ boxShadow: '0 18px 28px -8px rgba(14, 14, 15, 0.22)' }}
       >
-        <KitoLogo asset="lockup-ink" className="h-3.5 w-auto" />
+        <KitoLogo asset="wordmark-ink" className="h-4 w-auto" />
         <span className="font-body text-[9px] leading-3 text-ink-secondary">Scan to see and pay your bill</span>
         <svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="currentColor" className="h-11 w-11 text-ink">
           <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm11-11h4v4h-4v-4zm6 0h4v4h-4v-4zm-6 6h4v4h-4v-4zm6 6h4v4h-4v-4zm-6 2h4v4h-4v-4zm10-6h4v4h-4v-4zm0 6h4v4h-4v-4z" />

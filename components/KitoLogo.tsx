@@ -1,11 +1,10 @@
 import Image from 'next/image';
 
-export type KitoLogoAsset = 'lockup-ink' | 'lockup-paper' | 'wordmark-ink' | 'symbol-ink' | 'symbol-paper';
+export type KitoLogoAsset = 'wordmark-ink' | 'wordmark-paper' | 'symbol-ink' | 'symbol-paper';
 
 const assetSizes: Record<KitoLogoAsset, { width: number; height: number }> = {
-  'lockup-ink': { width: 3391, height: 786 },
-  'lockup-paper': { width: 3391, height: 786 },
   'wordmark-ink': { width: 2275, height: 786 },
+  'wordmark-paper': { width: 2275, height: 786 },
   'symbol-ink': { width: 534, height: 534 },
   'symbol-paper': { width: 534, height: 534 },
 };

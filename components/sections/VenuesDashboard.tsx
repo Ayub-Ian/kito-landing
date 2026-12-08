@@ -56,7 +56,7 @@ function DashboardPanel() {
   return (
     <div className="flex flex-col gap-gutter-lg rounded-xl border border-border bg-surface p-gutter-lg md:p-gutter-xl lg:col-span-8">
       <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
-        <div className="flex items-center gap-gutter-sm">
+        <div className="flex items-center gap-5">
           <KitoLogo asset="symbol-ink" className="h-5 w-5" />
           <span className="font-title text-title-md text-ink">Main Dining Floor</span>
           <span className="inline-flex items-center gap-gutter-xs whitespace-nowrap rounded-full bg-amber-container px-gutter-sm py-gutter-xs font-label text-label-sm text-on-amber-container">

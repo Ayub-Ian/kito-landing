@@ -8,8 +8,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default async function OpengraphImage() {
-  const lockup = await readFile(path.join(process.cwd(), 'public/brand/kito-lockup-ink.svg'));
-  const lockupSrc = `data:image/svg+xml;base64,${lockup.toString('base64')}`;
+  const wordmark = await readFile(path.join(process.cwd(), 'public/brand/kito-wordmark-ink.svg'));
+  const wordmarkSrc = `data:image/svg+xml;base64,${wordmark.toString('base64')}`;
 
   return new ImageResponse(
     (
@@ -24,7 +24,7 @@ export default async function OpengraphImage() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={lockupSrc} width={520} height={121} alt="Kito" />
+        <img src={wordmarkSrc} width={520} height={180} alt="Kito" />
       </div>
     ),
     size,

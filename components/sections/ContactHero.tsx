@@ -5,17 +5,10 @@ import { cn } from '@/lib/utils';
 
 function BrandMotif() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 640 640"
-      fill="currentColor"
-      className="pointer-events-none absolute -right-32 top-6 hidden h-[420px] w-[420px] select-none text-border md:block lg:-right-44 lg:h-[620px] lg:w-[620px]"
-    >
-      <path
-        fillRule="evenodd"
-        d="M320 18C153.2 18 18 153.2 18 320s135.2 302 302 302 302-135.2 302-302S486.8 18 320 18zm0 472.8L149.2 320 320 149.2 490.8 320 320 490.8z"
-      />
-    </svg>
+    <KitoLogo
+      asset="symbol-ink"
+      className="pointer-events-none absolute -right-32 top-6 hidden h-[420px] w-[420px] select-none opacity-[0.06] md:block lg:-right-44 lg:h-[620px] lg:w-[620px]"
+    />
   );
 }
 
@@ -46,10 +39,10 @@ function ChatMessage({ variant, time, children }: ChatMessageProps) {
 function WhatsAppChatMockup() {
   return (
     <PhoneFrame>
-      <div className="flex items-center justify-between border-b border-border pb-gutter-md">
-        <div className="flex items-center gap-gutter-sm">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-subtle">
-            <KitoLogo asset="symbol-ink" className="h-5 w-5" />
+      <div className="flex items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
+        <div className="flex items-center gap-gutter-md">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-subtle">
+            <KitoLogo asset="symbol-ink" className="h-4 w-4" />
           </span>
           <div className="flex flex-col">
             <span className="font-title text-title-md text-ink">Kito Team</span>
