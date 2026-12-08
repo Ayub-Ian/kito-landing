@@ -59,7 +59,7 @@ function DashboardPanel() {
         <div className="flex items-center gap-gutter-sm">
           <KitoLogo asset="symbol-ink" className="h-5 w-5" />
           <span className="font-title text-title-md text-ink">Main Dining Floor</span>
-          <span className="inline-flex items-center gap-gutter-xs rounded-full bg-amber-container px-gutter-sm py-gutter-xs font-label text-label-sm text-on-amber-container">
+          <span className="inline-flex items-center gap-gutter-xs whitespace-nowrap rounded-full bg-amber-container px-gutter-sm py-gutter-xs font-label text-label-sm text-on-amber-container">
             <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
             6 active
           </span>
@@ -68,7 +68,7 @@ function DashboardPanel() {
       </div>
 
       <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-12">
-        <div className="grid grid-cols-2 gap-gutter-sm md:col-span-7">
+        <div className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2 md:col-span-7">
           {tables.map((table, index) => (
             <div
               key={table.id}
@@ -77,13 +77,13 @@ function DashboardPanel() {
                 index >= 4 && 'hidden sm:flex',
               )}
             >
-              <div className="flex items-center justify-between gap-gutter-xs">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
                 <span className="shrink-0 font-label text-label-md text-ink">{table.id}</span>
                 <span className={cn('shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm', statusClasses[table.status])}>
                   {statusLabels[table.status]}
                 </span>
               </div>
-              <span className="font-title text-title-md tabular-nums text-ink">{table.amount}</span>
+              <span className="whitespace-nowrap font-title text-title-md tabular-nums text-ink">{table.amount}</span>
             </div>
           ))}
         </div>

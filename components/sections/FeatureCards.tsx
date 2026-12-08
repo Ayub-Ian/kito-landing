@@ -31,7 +31,7 @@ export function FeatureCards() {
               </div>
               <div className="flex items-center justify-between border-t border-border pt-gutter-sm">
                 <span className="font-body text-body-sm text-ink-secondary">Guest 3 · Remaining</span>
-                <span className="font-label text-label-md tabular-nums text-ink">KES 1,500</span>
+                <span className="whitespace-nowrap font-label text-label-md tabular-nums text-ink">KES 1,500</span>
               </div>
             </div>
             <FeatureCopy
