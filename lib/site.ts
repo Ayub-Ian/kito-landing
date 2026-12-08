@@ -33,3 +33,7 @@ export function getWhatsAppUrl(): string {
   const text = encodeURIComponent(siteConfig.whatsappMessage);
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`;
 }
+
+export function getWhatsAppNumberUrl(): string {
+  return `https://wa.me/${siteConfig.whatsappNumber}`;
+}

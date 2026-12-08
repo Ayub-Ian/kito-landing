@@ -1,55 +1,86 @@
-import { Calendar, Mail, MessageCircle } from 'lucide-react';
-import { Button } from '@/components/Button';
+import { ArrowRight, Mail, Receipt, ShieldAlert, Store, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Card } from '@/components/Card';
-import { FeatureCopy } from '@/components/FeatureCopy';
-import { getWhatsAppUrl, siteConfig } from '@/lib/site';
+import { IconCircle } from '@/components/IconCircle';
+import { getWhatsAppNumberUrl, siteConfig } from '@/lib/site';
+
+const contactLinkClasses =
+  'font-title text-title-md text-ink tabular-nums transition-colors duration-state-change hover:text-primary';
+
+const actionLinkClasses =
+  'inline-flex items-center gap-gutter-xs font-label text-label-md text-primary transition-opacity duration-state-change hover:opacity-80';
+
+type ChannelCardProps = {
+  icon: LucideIcon;
+  title: string;
+  body: string;
+  children: ReactNode;
+};
+
+function ChannelCard({ icon, title, body, children }: ChannelCardProps) {
+  return (
+    <Card>
+      <div className="flex flex-col gap-gutter-md">
+        <IconCircle icon={icon} />
+        <div className="flex flex-col gap-gutter-xs">
+          <h2 className="font-headline text-headline-sm text-ink">{title}</h2>
+          <p className="font-body text-body-md text-pretty text-ink-secondary">{body}</p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-gutter-md border-t border-border pt-gutter-md">
+        {children}
+      </div>
+    </Card>
+  );
+}
 
 export function ContactChannels() {
   return (
-    <section className="pb-section-lg md:pb-section-xl">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-gutter-lg px-gutter-lg md:grid-cols-3 md:px-gutter-xl">
-        <div id="whatsapp-band" className="scroll-mt-24">
-          <Card className="h-full">
-            <FeatureCopy
-              icon={MessageCircle}
-              title="WhatsApp"
-              body="The fastest way to reach us with quick questions about setup and your venue."
-            />
-            <Button href={getWhatsAppUrl()} variant="secondary" external className="w-fit">
-              Chat on WhatsApp
-            </Button>
-          </Card>
-        </div>
-
-        <Card>
-          <FeatureCopy
-            icon={Calendar}
-            title="Book a demo"
-            body="Pick a time to walk through Kito with our team, from setup to your first settled bill."
-          />
-          <Button href={siteConfig.bookingUrl} external className="w-fit">
+    <section className="border-t border-border py-section-lg md:py-section-xl">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-gutter-lg px-gutter-lg md:grid-cols-2 md:px-gutter-xl">
+        <ChannelCard
+          icon={Store}
+          title="For venues"
+          body="Bring Kito to your restaurant, bar or hotel."
+        >
+          <a href={getWhatsAppNumberUrl()} target="_blank" rel="noopener noreferrer" className={contactLinkClasses}>
+            {siteConfig.phone}
+          </a>
+          <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer" className={actionLinkClasses}>
             Book a demo
-          </Button>
-        </Card>
+            <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+          </a>
+        </ChannelCard>
 
-        <Card>
-          <FeatureCopy
-            icon={Mail}
-            title="Email"
-            body="Write to us for sales and partnerships, or reach support if your venue is already live."
-          />
-          <div className="flex flex-col gap-gutter-xs font-body text-body-md text-ink">
-            <a href={`mailto:${siteConfig.emails.hello}`} className="text-primary underline-offset-4 hover:underline">
-              {siteConfig.emails.hello}
-            </a>
-            <a href={`mailto:${siteConfig.emails.support}`} className="text-primary underline-offset-4 hover:underline">
-              {siteConfig.emails.support}
-            </a>
-            <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="text-ink-secondary underline-offset-4 hover:underline">
-              {siteConfig.phone}
-            </a>
-          </div>
-        </Card>
+        <ChannelCard
+          icon={Receipt}
+          title="Help with a payment"
+          body="Paid at a Kito table and something went wrong? Send us your table number and M-Pesa or card reference."
+        >
+          <a href={`mailto:${siteConfig.emails.support}`} className={contactLinkClasses}>
+            {siteConfig.emails.support}
+          </a>
+          <a href={`mailto:${siteConfig.emails.support}`} className={actionLinkClasses}>
+            Message support
+            <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+          </a>
+        </ChannelCard>
+
+        <ChannelCard
+          icon={ShieldAlert}
+          title="Report fraud"
+          body="Suspicious payment or a fake Kito QR code? Every report is investigated."
+        >
+          <a href={`mailto:${siteConfig.emails.abuse}`} className={contactLinkClasses}>
+            {siteConfig.emails.abuse}
+          </a>
+        </ChannelCard>
+
+        <ChannelCard icon={Mail} title="Everything else" body="Partnerships, press and privacy.">
+          <a href={`mailto:${siteConfig.emails.hello}`} className={contactLinkClasses}>
+            {siteConfig.emails.hello}
+          </a>
+        </ChannelCard>
       </div>
     </section>
   );
