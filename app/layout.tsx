@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: siteConfig.name,
+  other: {
+    'apple-mobile-web-app-title': 'Kito',
+  },
   openGraph: {
     type: 'website',
     siteName: siteConfig.name,
