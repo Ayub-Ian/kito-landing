@@ -20,7 +20,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-const title = 'Kito — Pay-at-the-table for restaurants, bars & hotels in Kenya';
+const title = 'Kito · Contactless payments & business tools in Kenya';
 const description = siteConfig.description;
 
 export const metadata: Metadata = {
