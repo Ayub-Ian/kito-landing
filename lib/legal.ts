@@ -39,12 +39,17 @@ export function getLegalDocs(): LegalDoc[] {
     .filter((file) => file.endsWith('.mdx') && !file.startsWith('_'))
     .map((file) => {
       const slug = file.replace(/\.mdx$/, '');
-      const { data } = matter(fs.readFileSync(path.join(legalDir, file), 'utf8'));
+      const { data, content } = matter(fs.readFileSync(path.join(legalDir, file), 'utf8'));
+      const heading = /^#\s+(.+?)\s*$/m.exec(content)?.[1];
+      const title = data.title || heading || data.label;
+      if (typeof title !== 'string' || !title.trim()) {
+        throw new Error(`content/legal/${slug}.mdx has no title or page heading`);
+      }
       return {
         slug,
-        title: String(data.title),
+        title,
         label: String(data.label),
-        description: String(data.description),
+        description: typeof data.description === 'string' ? data.description : '',
         icon: toLegalIcon(data.icon, slug),
         order: Number(data.order),
         effective: toIsoDate(data.effective),

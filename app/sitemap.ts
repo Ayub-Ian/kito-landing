@@ -5,14 +5,12 @@ import { siteConfig } from '@/lib/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteConfig.url) return [];
-  const publishedLegalRoutes = getLegalDocs()
-    .filter((doc) => !doc.draft)
-    .map((doc) => `/legal/${doc.slug}`);
-  const routes = ['/', '/contact', '/legal', ...publishedLegalRoutes];
+  const legalRoutes = getLegalDocs().map((doc) => `/legal/${doc.slug}`);
+  const routes = ['/', '/contact', '/legal', ...legalRoutes];
+  const buildDate = new Date();
 
   return routes.map((route) => ({
     url: new URL(route === '/' ? route : `${route}/`, siteConfig.url).toString(),
-    lastModified: new Date(),
+    lastModified: buildDate,
   }));
 }

@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: LegalDocumentPageProps): Prom
 
   return {
     title: doc.title,
-    description: doc.description,
+    description: doc.description || doc.title,
+    alternates: { canonical: `/legal/${doc.slug}/` },
     robots: doc.draft ? { index: false, follow: false } : undefined,
   };
 }

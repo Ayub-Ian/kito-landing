@@ -3,9 +3,9 @@ export const siteConfig = {
   companyName: 'Ironbloom Technology',
   location: 'Nairobi',
   url: 'https://usekito.app' as string,
-  title: 'Kito | Pay at the table',
+  title: 'Kito | Contactless payments for restaurants in Kenya',
   description:
-    'Guests scan, split and pay their live bill with M-Pesa, card or stablecoins. Every payment posts back to your POS.',
+    'Contactless payments for restaurants, bars and hotels in Kenya. Guests split and pay from their phone, and your POS updates itself. Free 30-day pilot.',
   ogImagePath: '/og-image.png',
   whatsappNumber: '254727898638' as string,
   whatsappMessage: "Hi, I'm from [venue] and I'd like to try Kito.",

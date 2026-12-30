@@ -5,8 +5,9 @@ import { ReassuranceRow } from '@/components/sections/ReassuranceRow';
 import { WhatsAppBand } from '@/components/sections/WhatsAppBand';
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Talk to the Kito team about pay-at-the-table for your restaurant, bar or hotel in Kenya.',
+  title: 'Talk to us',
+  description: 'Book a free 30-day pilot or chat with us on WhatsApp.',
+  alternates: { canonical: '/contact/' },
 };
 
 export default function ContactPage() {

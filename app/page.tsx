@@ -7,11 +7,6 @@ import { IntegrationBand } from '@/components/sections/IntegrationBand';
 import { PilotBand } from '@/components/sections/PilotBand';
 import { VenueTypes } from '@/components/sections/VenueTypes';
 import { VenuesDashboard } from '@/components/sections/VenuesDashboard';
-import { siteConfig } from '@/lib/site';
-
-export const metadata: Metadata = {
-  alternates: siteConfig.url ? { canonical: siteConfig.url } : undefined,
-};
 
 export default function HomePage() {
   return (
@@ -28,4 +23,3 @@ export default function HomePage() {
     </main>
   );
 }
-import type { Metadata } from 'next';

@@ -5,6 +5,7 @@ import { getLegalDocs } from '@/lib/legal';
 export const metadata: Metadata = {
   title: 'Legal',
   description: 'The terms and policies that apply to guests, venues and partners using Kito.',
+  alternates: { canonical: '/legal/' },
 };
 
 export default function LegalIndexPage() {
