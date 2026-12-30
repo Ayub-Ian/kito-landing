@@ -52,11 +52,11 @@ export function Hero() {
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col items-start gap-gutter-md lg:col-span-6">
           <h1 className="font-display text-display-xl-mobile text-balance text-ink md:text-display-xl">
-            Pay at the table, made simple.
+            Every guest, every bill, handled.
           </h1>
 
           <p className="max-w-prose font-body text-title-lg text-pretty text-ink-secondary">
-            Guests scan a table QR code, see their live bill, split it and pay by M-Pesa, card or stablecoins. Every payment posts back to your POS.
+            Real-time billing that keeps pace with your floor: faster table turns, easier splits and happier guests
           </p>
 
           <div className="flex w-full flex-col gap-gutter-md pt-gutter-xs sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
