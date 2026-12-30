@@ -1,5 +1,4 @@
 import { Bed, Utensils, Wine } from 'lucide-react';
-import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { IconCircle } from '@/components/IconCircle';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -8,7 +7,7 @@ const venueTypes = [
   {
     icon: Utensils,
     title: 'Restaurants',
-    body: 'Turn tables faster during busy lunch and dinner service without rushing your guests.',
+    body: 'Let guests settle from their table during lunch or dinner service.',
   },
   {
     icon: Wine,
@@ -43,11 +42,6 @@ export function VenueTypes() {
                   <p className="font-body text-body-md text-pretty text-ink-secondary">{venue.body}</p>
                 </div>
               </div>
-              <footer>
-                <Button href="/contact" variant="text-link">
-                  Talk to us
-                </Button>
-              </footer>
             </Card>
           ))}
         </div>

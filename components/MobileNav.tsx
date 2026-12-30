@@ -39,7 +39,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
         aria-controls="mobile-nav"
         aria-label={isOpen ? 'Close menu' : 'Open menu'}
         onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink transition-colors duration-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+        className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-surface text-ink transition-colors duration-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
       >
         {isOpen ? (
           <X aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
@@ -60,7 +60,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
                 <Link
                   href={link.href}
                   onClick={closeMenu}
-                  className="flex min-h-11 items-center py-gutter-sm font-label text-label-lg text-ink"
+                  className="flex min-h-12 items-center py-gutter-sm font-label text-label-lg text-ink"
                 >
                   {link.label}
                 </Link>
@@ -69,10 +69,11 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
           </ul>
           <Link
             href="/contact"
+            data-analytics-event="pilot_click"
             onClick={closeMenu}
-            className="mt-gutter-md inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-gutter-lg py-gutter-md font-label text-label-lg text-on-ink transition-colors duration-state-change hover:bg-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="mt-gutter-md inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-gutter-lg py-gutter-md font-label text-label-lg text-on-ink transition-colors duration-state-change hover:bg-ink-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
-            Talk to us
+            Start a free 30-day pilot
           </Link>
         </nav>
       )}

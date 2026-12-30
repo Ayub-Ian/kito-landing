@@ -3,13 +3,13 @@ import { KitoLogo } from '@/components/KitoLogo';
 import { getLegalDocs } from '@/lib/legal';
 import { getWhatsAppUrl, siteConfig } from '@/lib/site';
 
-type FooterLink = { href: string; label: string };
+type FooterLink = { href: string; label: string; analyticsEvent?: 'whatsapp_click' };
 type FooterGroup = { label: string; links: readonly FooterLink[] };
 
 const linkClasses =
-  'font-body text-body-md text-outline transition-colors duration-state-change hover:text-on-ink md:text-body-sm';
+  'inline-flex min-h-12 items-center font-body text-body-md text-outline transition-colors duration-state-change hover:text-on-ink md:text-body-sm';
 
-function FooterLinkItem({ href, label }: FooterLink) {
+function FooterLinkItem({ href, label, analyticsEvent }: FooterLink) {
   if (href.startsWith('/')) {
     return (
       <Link href={href} className={linkClasses}>
@@ -25,6 +25,7 @@ function FooterLinkItem({ href, label }: FooterLink) {
       className={linkClasses}
       target={isWebLink ? '_blank' : undefined}
       rel={isWebLink ? 'noopener noreferrer' : undefined}
+      data-analytics-event={analyticsEvent}
     >
       {label}
     </a>
@@ -33,6 +34,7 @@ function FooterLinkItem({ href, label }: FooterLink) {
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const whatsappUrl = getWhatsAppUrl();
 
   const groups: FooterGroup[] = [
     {
@@ -55,29 +57,29 @@ export function Footer() {
       links: getLegalDocs().map((doc) => ({ href: `/legal/${doc.slug}`, label: doc.label })),
     },
     {
-      label: 'Talk to us',
+      label: 'Contact',
       links: [
-        { href: getWhatsAppUrl(), label: 'Chat on WhatsApp' },
-        { href: `mailto:${siteConfig.emails.hello}`, label: 'Email us' },
+        ...(whatsappUrl ? [{ href: whatsappUrl, label: 'Chat on WhatsApp', analyticsEvent: 'whatsapp_click' as const }] : []),
+        ...(siteConfig.emails.hello ? [{ href: `mailto:${siteConfig.emails.hello}`, label: 'Email us' }] : []),
       ],
     },
-  ];
+  ].filter((group) => group.links.length > 0);
 
   return (
     <footer className="w-full border-t border-ink-border bg-ink py-section-md text-on-ink">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Kito home" className="inline-flex shrink-0 items-center">
+        <Link href="/" aria-label="Kito home" className="inline-flex min-h-12 w-fit shrink-0 items-center">
           <KitoLogo asset="wordmark-paper" className="h-[26px] w-auto" />
         </Link>
 
         <div className="grid grid-cols-2 gap-gutter-xl md:grid-cols-4">
           {groups.map((group) => (
             <nav key={group.label} aria-label={group.label} className="flex flex-col gap-gutter-sm">
-              <span className="mb-gutter-xs font-label text-label-sm uppercase tracking-wider text-on-ink">
+              <span className="mb-gutter-xs font-label text-label-sm text-on-ink">
                 {group.label}
               </span>
               {group.links.map((link) => (
-                <FooterLinkItem key={link.label} href={link.href} label={link.label} />
+                <FooterLinkItem key={link.label} {...link} />
               ))}
             </nav>
           ))}

@@ -1,5 +1,4 @@
 import { Bell, RefreshCw, Wallet } from 'lucide-react';
-import { Button } from '@/components/Button';
 import { FeatureCopy } from '@/components/FeatureCopy';
 import { KitoLogo } from '@/components/KitoLogo';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -10,7 +9,7 @@ type TableStatus = 'paid' | 'open' | 'part-paid';
 const tables: { id: string; status: TableStatus; amount: string }[] = [
   { id: 'T-01', status: 'paid', amount: 'KES 4,200' },
   { id: 'T-02', status: 'open', amount: 'KES 2,850' },
-  { id: 'T-03', status: 'part-paid', amount: 'KES 3,000' },
+  { id: 'T-03', status: 'part-paid', amount: 'KES 5,000' },
   { id: 'T-04', status: 'paid', amount: 'KES 6,200' },
   { id: 'T-05', status: 'open', amount: 'KES 1,900' },
   { id: 'T-12', status: 'paid', amount: 'KES 4,500' },
@@ -29,7 +28,7 @@ const statusClasses: Record<TableStatus, string> = {
 };
 
 const livePayments = [
-  { table: 'Table 12', method: 'M-Pesa · Just now', amount: 'KES 1,500' },
+  { table: 'Table 12', method: 'M-Pesa · Just now', amount: 'KES 4,500' },
   { table: 'Table 04', method: 'Visa · 2m ago', amount: 'KES 6,200' },
   { table: 'Table 03', method: 'M-Pesa · 4m ago', amount: 'KES 3,000' },
 ];
@@ -38,12 +37,12 @@ const venuePoints = [
   {
     icon: RefreshCw,
     title: 'Synced to your POS',
-    body: 'Every payment closes the check automatically with no manual re-keying.',
+    body: 'Every payment posts back automatically, with no manual re-keying.',
   },
   {
     icon: Wallet,
     title: 'Pay any way your guests prefer',
-    body: 'M-Pesa, cards, and mobile wallets in one calm checkout flow.',
+    body: 'M-Pesa, card and stablecoins in one checkout flow.',
   },
   {
     icon: Bell,
@@ -56,15 +55,15 @@ function DashboardPanel() {
   return (
     <div className="flex flex-col gap-gutter-lg rounded-xl border border-border bg-surface p-gutter-lg md:p-gutter-xl lg:col-span-8">
       <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center gap-gutter-sm">
           <KitoLogo asset="symbol-ink" className="h-5 w-5" />
-          <span className="font-title text-title-md text-ink">Main Dining Floor</span>
+          <span className="font-title text-title-md text-ink">Main dining floor</span>
           <span className="inline-flex items-center gap-gutter-xs whitespace-nowrap rounded-full bg-amber-container px-gutter-sm py-gutter-xs font-label text-label-sm text-on-amber-container">
             <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
             6 active
           </span>
         </div>
-        <span className="font-label text-label-md tabular-nums text-ink-secondary">Today · KES 148,500 settled</span>
+        <span className="font-label text-label-md text-ink-secondary">Sample data</span>
       </div>
 
       <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-12">
@@ -136,7 +135,6 @@ export function VenuesDashboard() {
               ))}
             </div>
 
-            <Button href="/contact">Talk to us</Button>
           </div>
         </div>
       </div>

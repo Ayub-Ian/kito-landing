@@ -11,7 +11,7 @@ export function Header() {
         <Link
           href="/"
           aria-label="Kito home"
-          className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+          className="inline-flex min-h-12 shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         >
           <KitoLogo asset="wordmark-ink" priority className="h-[26px] w-auto" />
         </Link>
@@ -30,8 +30,8 @@ export function Header() {
 
         <div className="flex items-center gap-gutter-md">
           <div className="hidden md:block">
-            <Button href="/contact" size="sm">
-              Talk to us
+            <Button href="/contact" size="sm" analyticsEvent="pilot_click">
+              Start a free 30-day pilot
             </Button>
           </div>
           <MobileNav links={primaryNav} />

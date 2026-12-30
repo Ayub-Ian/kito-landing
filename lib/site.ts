@@ -2,18 +2,22 @@ export const siteConfig = {
   name: 'Kito',
   companyName: 'Ironbloom Technology',
   location: 'Nairobi',
-  url: 'https://kito.example.com',
+  url: 'https://usekito.app' as string,
+  title: 'Kito | Pay at the table',
   description:
-    'Kito is pay-at-the-table for restaurants, bars and hotels in Kenya. Guests split and pay from their phone while your point-of-sale stays in sync.',
-  phone: '+254 700 000 000',
-  whatsappNumber: '254700000000',
-  whatsappMessage: 'Hi Kito, I would like to learn how pay-at-the-table works for my venue.',
-  bookingUrl: 'https://example.com/book-a-demo',
+    'Guests scan, split and pay their live bill with M-Pesa, card or stablecoins. Every payment posts back to your POS.',
+  ogImagePath: '/og-image.png',
+  whatsappNumber: '254727898638' as string,
+  whatsappMessage: "Hi, I'm from [venue] and I'd like to try Kito.",
+  // TODO: Set the booking link, if available.
+  bookingUrl: '' as string,
+  // TODO: Set the Cloudflare Web Analytics token and enable Zaraz in Cloudflare.
+  analyticsToken: '' as string,
   emails: {
-    hello: 'hello@example.com',
-    support: 'support@example.com',
-    abuse: 'abuse@example.com',
-    privacy: 'privacy@example.com',
+    hello: 'hello@usekito.app' as string,
+    support: 'support@usekito.app' as string,
+    abuse: 'abuse@usekito.app' as string,
+    privacy: 'privacy@usekito.app' as string,
   },
 } as const;
 
@@ -24,11 +28,8 @@ export const primaryNav: readonly NavLink[] = [
   { href: '/#for-venues', label: 'For venues' },
 ];
 
-export function getWhatsAppUrl(): string {
+export function getWhatsAppUrl(): string | null {
+  if (!siteConfig.whatsappNumber) return null;
   const text = encodeURIComponent(siteConfig.whatsappMessage);
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`;
-}
-
-export function getWhatsAppNumberUrl(): string {
-  return `https://wa.me/${siteConfig.whatsappNumber}`;
 }

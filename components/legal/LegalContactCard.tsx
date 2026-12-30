@@ -16,12 +16,14 @@ export function LegalContactCard() {
           <h2 id="legal-contact-heading" className="font-title text-card-title text-ink">
             Questions about this document?
           </h2>
-          <a
-            href={`mailto:${siteConfig.emails.privacy}`}
-            className="font-body text-body-md font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
-          >
-            {siteConfig.emails.privacy}
-          </a>
+          {siteConfig.emails.privacy && (
+            <a
+              href={`mailto:${siteConfig.emails.privacy}`}
+              className="font-body text-body-md font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+            >
+              {siteConfig.emails.privacy}
+            </a>
+          )}
         </div>
       </div>
       <Link

@@ -1,0 +1,2 @@
+# TODO: Add old-path redirects when their source and destination paths are known.
+# TODO: Configure any www-to-apex redirect as a Cloudflare redirect rule.

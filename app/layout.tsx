@@ -3,6 +3,7 @@ import { Inter, Unbounded } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import { siteConfig } from '@/lib/site';
 import './globals.css';
 
@@ -20,11 +21,13 @@ const inter = Inter({
   display: 'swap',
 });
 
-const title = 'Kito · Contactless payments & business tools in Kenya';
+const title = siteConfig.title;
 const description = siteConfig.description;
+const siteUrl = siteConfig.url ? new URL(siteConfig.url) : undefined;
+const ogImage = siteUrl ? new URL(siteConfig.ogImagePath, siteUrl).toString() : undefined;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: siteUrl,
   title: {
     default: title,
     template: '%s · Kito',
@@ -40,12 +43,14 @@ export const metadata: Metadata = {
     locale: 'en_KE',
     title,
     description,
-    url: '/',
+    url: siteUrl?.toString(),
+    images: ogImage ? [{ url: ogImage, width: 1200, height: 630, alt: 'Kito: pay at the table' }] : [],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
+    images: ogImage ? [ogImage] : [],
   },
 };
 
@@ -68,6 +73,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         {children}
         <Footer />
+        {siteConfig.analyticsToken && (
+          <>
+            <AnalyticsTracker />
+            <script
+              defer
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon={JSON.stringify({ token: siteConfig.analyticsToken })}
+            />
+          </>
+        )}
       </body>
     </html>
   );

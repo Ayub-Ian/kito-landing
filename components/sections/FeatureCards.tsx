@@ -1,5 +1,4 @@
 import { Receipt, Timer, Users } from 'lucide-react';
-import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { FeatureCopy } from '@/components/FeatureCopy';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -13,7 +12,7 @@ export function FeatureCards() {
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="For your team"
-          description="Live bills, flexible splits and faster turns, without the wait."
+          description="Live bills and flexible splits, without the back-and-forth."
         >
           Keep the floor flowing.
         </SectionHeading>
@@ -22,11 +21,11 @@ export function FeatureCards() {
           <Card>
             <div className={snippetClasses}>
               <div className="flex items-center justify-between">
-                <span className="font-body text-body-sm text-ink">Guest 1 · Amina</span>
+                <span className="font-body text-body-sm text-ink">Guest 1</span>
                 <span className={pillClasses}>Paid</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-body text-body-sm text-ink">Guest 2 · Brian</span>
+                <span className="font-body text-body-sm text-ink">Guest 2</span>
                 <span className={pillClasses}>Paid</span>
               </div>
               <div className="flex items-center justify-between border-t border-border pt-gutter-sm">
@@ -44,15 +43,15 @@ export function FeatureCards() {
           <Card>
             <div className={snippetClasses}>
               <div className="flex items-center justify-between">
-                <span className="font-label text-label-sm text-ink-secondary">Table 07 · Synced</span>
+                <span className="font-label text-label-sm text-ink-secondary">Table 07 · Line totals</span>
                 <span className="h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-body text-body-sm text-ink">2× Flat White</span>
+                <span className="font-body text-body-sm text-ink">2 × Flat White</span>
                 <span className="font-body text-body-sm tabular-nums text-ink">KES 900</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-body text-body-sm text-ink">1× Grilled Tilapia</span>
+                <span className="font-body text-body-sm text-ink">1 × Grilled tilapia</span>
                 <span className="font-body text-body-sm tabular-nums text-ink">KES 1,650</span>
               </div>
               <div className="flex items-center justify-between border-t border-border pt-gutter-sm">
@@ -83,15 +82,12 @@ export function FeatureCards() {
             </div>
             <FeatureCopy
               icon={Timer}
-              title="Faster table turns"
-              body="Reclaim up to 15 minutes per seating by removing the bill-and-PDQ back-and-forth."
+              title="A simpler way to settle"
+              body="Guests can pay from the table without waiting for the bill or card machine."
             />
           </Card>
         </div>
 
-        <Button href="/contact" className="self-start">
-          Talk to us
-        </Button>
       </div>
     </section>
   );

@@ -13,10 +13,11 @@ type ButtonProps = {
   external?: boolean;
   className?: string;
   children: ReactNode;
+  analyticsEvent?: 'pilot_click' | 'whatsapp_click';
 };
 
 const baseClasses =
-  'inline-flex min-h-11 xl:min-h-0 items-center justify-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+  'inline-flex min-h-12 items-center justify-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'rounded-full bg-ink text-on-ink hover:bg-ink-hover focus-visible:ring-ink',
@@ -35,7 +36,7 @@ const sizeClasses: Record<ButtonSize, string> = {
   md: 'px-gutter-lg py-gutter-md',
 };
 
-export function Button({ href, variant = 'primary', size = 'md', external = false, className, children }: ButtonProps) {
+export function Button({ href, variant = 'primary', size = 'md', external = false, className, children, analyticsEvent }: ButtonProps) {
   const isTextLink = variant === 'text-link';
   const classes = cn(
     baseClasses,
@@ -52,14 +53,14 @@ export function Button({ href, variant = 'primary', size = 'md', external = fals
 
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} data-analytics-event={analyticsEvent}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={classes} data-analytics-event={analyticsEvent}>
       {content}
     </Link>
   );

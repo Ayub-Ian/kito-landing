@@ -1,6 +1,5 @@
 import { Check, ScanLine, Smartphone, Split } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { FeatureCopy } from '@/components/FeatureCopy';
 import { KitoLogo } from '@/components/KitoLogo';
@@ -71,7 +70,7 @@ function ScanIllustration() {
         <svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="currentColor" className="h-11 w-11 text-ink">
           <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm11-11h4v4h-4v-4zm6 0h4v4h-4v-4zm-6 6h4v4h-4v-4zm6 6h4v4h-4v-4zm-6 2h4v4h-4v-4zm10-6h4v4h-4v-4zm0 6h4v4h-4v-4z" />
         </svg>
-        <span className="font-label text-[9px] leading-[11px] uppercase tracking-wider text-ink">Table 12</span>
+        <span className="font-label text-[9px] leading-[11px] text-ink">Table 12</span>
       </div>
       <div className="-mt-px h-2.5 w-28 rounded-sm bg-ink" style={{ boxShadow: '0 10px 18px -2px rgba(14, 14, 15, 0.35)' }} />
     </div>
@@ -173,14 +172,11 @@ export function HowItWorks() {
             <FeatureCopy
               icon={Smartphone}
               title="Pay"
-              body="Guests settle in seconds from their phone and your floor sees the payment immediately."
+              body="Guests pay by M-Pesa, card or stablecoins, and each payment posts back to your POS."
             />
           </Card>
         </StepCarousel>
 
-        <Button href="/contact" className="self-start">
-          Talk to us
-        </Button>
       </div>
     </section>
   );

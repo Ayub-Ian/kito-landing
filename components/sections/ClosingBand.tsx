@@ -1,8 +1,9 @@
 import { Button } from '@/components/Button';
 import { KitoLogo } from '@/components/KitoLogo';
-import { getWhatsAppUrl, siteConfig } from '@/lib/site';
+import { getWhatsAppUrl } from '@/lib/site';
 
 export function ClosingBand() {
+  const whatsappUrl = getWhatsAppUrl();
   return (
     <section id="talk-to-us" className="relative w-full overflow-hidden bg-ink py-16 text-on-ink md:py-20 lg:py-section-xl">
       <KitoLogo
@@ -15,12 +16,14 @@ export function ClosingBand() {
         </h2>
 
         <div className="flex w-full flex-col gap-gutter-md sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-          <Button href={siteConfig.bookingUrl} external variant="primary-inverse" className="w-full sm:w-auto">
-            Book a demo
+          <Button href="/contact" variant="primary-inverse" analyticsEvent="pilot_click" className="w-full sm:w-auto">
+            Start a free 30-day pilot
           </Button>
-          <Button href={getWhatsAppUrl()} variant="secondary-dark" external className="w-full sm:w-auto">
-            Chat on WhatsApp
-          </Button>
+          {whatsappUrl && (
+            <Button href={whatsappUrl} variant="secondary-dark" external analyticsEvent="whatsapp_click" className="w-full sm:w-auto">
+              Chat on WhatsApp
+            </Button>
+          )}
         </div>
       </div>
     </section>

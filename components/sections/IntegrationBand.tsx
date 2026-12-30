@@ -1,4 +1,3 @@
-import { Button } from '@/components/Button';
 import { SectionHeading } from '@/components/SectionHeading';
 
 const integrationLabel = 'Kito connects your existing ePOS such as Odoo or Syrve directly to guest table payments';
@@ -19,7 +18,7 @@ function IntegrationDiagram() {
         <path d="M358 122 L430 122" />
       </g>
 
-      <g fill="#0A7454">
+      <g fill="#0E0E0F">
         <circle cx="186" cy="70" r="2.75" />
         <circle cx="222" cy="96" r="2.75" />
         <circle cx="205" cy="122" r="2.75" />
@@ -76,7 +75,7 @@ function IntegrationDiagram() {
         KES 4,500
       </text>
       <line x1="450" y1="130" x2="526" y2="130" stroke="#E2DED5" strokeWidth={1} />
-      <rect x="454" y="152" width="68" height="28" rx="14" fill="#0A7454" />
+      <rect x="454" y="152" width="68" height="28" rx="14" fill="#0E0E0F" />
       <text x="488" y="170" textAnchor="middle" fill="#FFFFFF" fontFamily="Inter, sans-serif" fontSize={11.5} fontWeight={600}>
         Pay
       </text>
@@ -97,7 +96,7 @@ function IntegrationDiagramVertical() {
         <path d="M48 44 V76 H272 V44 M160 76 V108 M160 232 V262" />
       </g>
 
-      <circle cx="160" cy="92" r="2.75" fill="#0A7454" />
+      <circle cx="160" cy="92" r="2.75" fill="#0E0E0F" />
       <circle cx="160" cy="246" r="2.75" fill="#0E0E0F" />
 
       <text x="172" y="96" fill="#0E0E0F" fontFamily="Inter, sans-serif" fontSize={10.5} fontWeight={600}>
@@ -134,7 +133,7 @@ function IntegrationDiagramVertical() {
         KES 4,500
       </text>
       <line x1="124" y1="338" x2="196" y2="338" stroke="#E2DED5" strokeWidth={1} />
-      <rect x="120" y="352" width="80" height="28" rx="14" fill="#0A7454" />
+      <rect x="120" y="352" width="80" height="28" rx="14" fill="#0E0E0F" />
       <text x="160" y="370" textAnchor="middle" fill="#FFFFFF" fontFamily="Inter, sans-serif" fontSize={11.5} fontWeight={600}>
         Pay
       </text>
@@ -153,9 +152,6 @@ export function IntegrationBand() {
           >
             Works with the ePOS you already use.
           </SectionHeading>
-          <Button href="/contact" className="mt-gutter-xs w-fit">
-            Talk to us
-          </Button>
         </div>
 
         <div className="flex w-full justify-center lg:col-span-7 lg:justify-end">
