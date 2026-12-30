@@ -3,7 +3,7 @@ import { IconCircle } from '@/components/IconCircle';
 
 const assurances = [
   { icon: Smartphone, label: 'No new hardware' },
-  { icon: Plug, label: 'Works with Odoo and Syrve' },
+  { icon: Plug, label: 'Works with every POS' },
   { icon: MapPin, label: 'Built in Nairobi' },
 ] as const;
 

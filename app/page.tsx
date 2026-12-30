@@ -20,7 +20,7 @@ export default function HomePage() {
       <IntegrationBand />
       <FeatureCards />
       <HowItWorks />
-      <PilotBand />
+      {/* <PilotBand /> */}
       <VenuesDashboard />
       <VenueTypes />
       <Faq />

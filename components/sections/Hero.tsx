@@ -65,18 +65,18 @@ export function Hero() {
             </Button>
             {whatsappUrl ? (
               <Button href={whatsappUrl} external variant="secondary" analyticsEvent="whatsapp_click" className="w-full sm:w-auto">
-                Chat on WhatsApp
+                Contact Us
               </Button>
             ) : (
               <button type="button" disabled title="WhatsApp contact details are being updated" className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border px-gutter-lg font-label text-label-lg text-ink-secondary sm:w-auto">
-                Chat on WhatsApp
+                Contact Us
                 <span className="sr-only"> (contact details coming soon)</span>
               </button>
             )}
           </div>
           {!whatsappUrl && <p className="font-body text-body-sm text-ink-secondary">WhatsApp contact details are being updated.</p>}
           <p className="font-body text-body-sm text-ink-secondary">
-            Free for venues · No new hardware · Works with Odoo and Syrve · Live in under a week
+            Free for venues · No new hardware · Works with your existing POS · Live in under a week
           </p>
         </div>
 
