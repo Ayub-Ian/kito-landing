@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ContactChannels } from '@/components/sections/ContactChannels';
 import { ContactHero } from '@/components/sections/ContactHero';
+import { ReassuranceRow } from '@/components/sections/ReassuranceRow';
+import { WhatsAppBand } from '@/components/sections/WhatsAppBand';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -12,6 +14,8 @@ export default function ContactPage() {
     <main id="main" className="flex-1">
       <ContactHero />
       <ContactChannels />
+      <WhatsAppBand />
+      <ReassuranceRow />
     </main>
   );
 }
