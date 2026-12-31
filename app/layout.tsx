@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
+import { CookieConsent } from '@/components/CookieConsent';
 import { siteConfig } from '@/lib/site';
 import './globals.css';
 
@@ -96,16 +97,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         {children}
         <Footer />
-        {siteConfig.analyticsToken && (
-          <>
-            <AnalyticsTracker />
-            <script
-              defer
-              src="https://static.cloudflareinsights.com/beacon.min.js"
-              data-cf-beacon={JSON.stringify({ token: siteConfig.analyticsToken })}
-            />
-          </>
-        )}
+        <CookieConsent />
+        <AnalyticsTracker />
       </body>
     </html>
   );

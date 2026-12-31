@@ -11,8 +11,8 @@ export const siteConfig = {
   whatsappMessage: "Hi, I'm from [venue] and I'd like to try Kito.",
   // TODO: Set the booking link, if available.
   bookingUrl: '' as string,
-  // TODO: Set the Cloudflare Web Analytics token and enable Zaraz in Cloudflare.
-  analyticsToken: '' as string,
+  // Keep Cloudflare auto-injection disabled so analytics respects consent.
+  analyticsToken: '6efb98077835468ca436117a35ef23d3' as string,
   emails: {
     hello: 'hello@usekito.app' as string,
     support: 'support@usekito.app' as string,

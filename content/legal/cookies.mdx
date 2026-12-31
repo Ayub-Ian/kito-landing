@@ -5,54 +5,44 @@ description: Which cookies Kito uses and how to manage them.
 icon: cookie
 order: 2
 effective: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-31
 draft: true
 ---
 
-{/* Placeholder text. Replace each section with your real policy, or delete this file to remove the page. */}
+import { siteConfig } from '@/lib/site';
 
 <ShortVersion>
 
-- Aenean lacinia bibendum nulla sed consectetur.
-- Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-- Integer posuere erat a ante venenatis dapibus.
-- Donec ullamcorper nulla non metus auctor fringilla.
+- We store your cookie choices in your browser.
+- Analytics is optional and is off unless you allow it.
+- You can change your choice using Cookie settings in the footer.
 
 </ShortVersion>
 
 ## What cookies are
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.
-
-Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare vel eu leo.
+Cookies are small pieces of data saved by your browser. Local storage is another way for a website to save information in your browser.
 
 ## Cookies we use
 
-Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna mollis euismod, vel scelerisque nisl consectetur.
+The site does not set any cookies in its own code. It uses this local storage entry:
 
-Curabitur blandit tempus porttitor. Sed posuere consectetur est at lobortis. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
-
-| Cookie | Purpose | Type | Duration |
-|---|---|---|---|
-| Lorem ipsum | Dolor sit amet | Dolor sit amet | Dolor sit amet |
-| Lorem ipsum | Dolor sit amet | Dolor sit amet | Dolor sit amet |
-| Lorem ipsum | Dolor sit amet | Dolor sit amet | Dolor sit amet |
-
+| Name | Who sets it | Purpose | Category | Duration |
+|---|---|---|---|---|
+| `kito-consent` | Kito | Remembers your necessary and analytics choices and when you saved them. | Necessary | Until you clear it or change your choice. |
 
 ## Analytics
 
-Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.
+If configured and you allow analytics, Cloudflare Web Analytics measures visits and site performance. Cloudflare says its Web Analytics service does not use cookies. Analytics is off until you allow it.
 
 ## Managing cookies
 
-Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare vel eu leo.
+Use Cookie settings in the footer to review or change your choice. You can also clear local storage in your browser. If storage is blocked, the site cannot remember your choice and analytics stays off.
 
 ## Changes to this policy
 
-Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna mollis euismod, vel scelerisque nisl consectetur.
+We will update this page when our use of cookies or local storage changes.
 
 ## Contact us
 
-Curabitur blandit tempus porttitor. Sed posuere consectetur est at lobortis. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
+For privacy questions, email <a href={`mailto:${siteConfig.emails.privacy}`}>{siteConfig.emails.privacy}</a>.

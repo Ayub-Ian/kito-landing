@@ -50,12 +50,12 @@ export function Hero() {
       <BrandMotif />
 
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="flex flex-col items-start gap-gutter-md lg:col-span-6">
-          <h1 className="font-display text-display-xl-mobile text-balance text-ink md:text-display-xl">
+        <div className="hero-copy flex flex-col items-start gap-gutter-md lg:col-span-6">
+          <h1 className="hero-heading font-display text-display-xl-mobile text-balance text-ink md:text-display-xl">
             Every guest, every bill, handled.
           </h1>
 
-          <p className="max-w-prose font-body text-title-lg text-pretty text-ink-secondary">
+          <p className="hero-description max-w-prose font-body text-title-lg text-pretty text-ink-secondary">
             Real-time billing that keeps pace with your floor: faster table turns, easier splits and happier guests
           </p>
 

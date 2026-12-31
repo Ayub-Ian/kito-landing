@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { KitoLogo } from '@/components/KitoLogo';
+import { CookieSettingsButton } from '@/components/CookieSettingsButton';
 import { getLegalDocs } from '@/lib/legal';
 import { getWhatsAppUrl, siteConfig } from '@/lib/site';
 
@@ -91,6 +92,7 @@ export function Footer() {
               {`Kito is a product of ${siteConfig.companyName} · ${siteConfig.location}`}
             </p>
           </div>
+          <CookieSettingsButton />
           <p className="font-body text-body-md text-outline md:text-body-sm">{`© ${year} Kito`}</p>
         </div>
       </div>
