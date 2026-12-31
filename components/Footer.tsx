@@ -52,10 +52,10 @@ export function Footer() {
         { href: '/contact', label: 'Contact' },
       ],
     },
-    {
-      label: 'Legal',
-      links: getLegalDocs().map((doc) => ({ href: `/legal/${doc.slug}`, label: doc.label })),
-    },
+    // {
+    //   label: 'Legal',
+    //   links: getLegalDocs().map((doc) => ({ href: `/legal/${doc.slug}`, label: doc.label })),
+    // },
     {
       label: 'Contact',
       links: [
